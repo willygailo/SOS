@@ -1,0 +1,102 @@
+@media (max-width: 1024px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-layout,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-sticky {
+    position: static;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-chapter {
+    max-width: min(560px, 78vw);
+  }
+}
+
+@media (max-width: 820px) {
+  .nav-links,
+  .header-actions .btn {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .work-grid,
+  .grid-2,
+  .grid-3,
+  .modal-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-track {
+    height: 300vh;
+  }
+
+  .hero-vignette {
+    background:
+      linear-gradient(180deg, rgba(6, 7, 10, 0.72) 0%, rgba(6, 7, 10, 0.34) 36%, rgba(6, 7, 10, 0.78) 72%, rgba(7, 8, 11, 0.98) 100%);
+  }
+
+  .hero-stage {
+    align-items: flex-end;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-chapter {
+    max-width: 100%;
+    left: 0;
+    right: 0;
+  }
+
+  .hero-poster,
+  .hero-video {
+    object-position: 64% 34%;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonials-grid,
+  .capability-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-top-meta {
+    flex-wrap: wrap;
+  }
+
+  .hero-scroll-hint {
+    display: none;
+  }
+
+  .hero-progress-wrap {
+    min-width: 100%;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+}
