@@ -1,4 +1,5 @@
 import { SITE } from "../data/site.js";
+import { renderSocialPills } from "../core/social-links.js";
 
 export function renderProcess() {
   const section = document.getElementById("process");
@@ -83,6 +84,7 @@ export function renderAbout() {
         <h2 class="section-title">${about.title}</h2>
         ${paragraphs}
         <div class="capability-grid">${caps}</div>
+        ${renderSocialPills(SITE.socials)}
       </div>
     </div>
   `;

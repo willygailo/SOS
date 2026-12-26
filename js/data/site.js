@@ -119,9 +119,26 @@ export const SITE = {
     ],
   },
   socials: [
-    { label: "GitHub", href: "https://github.com/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" },
-    { label: "X / Twitter", href: "https://x.com/" },
-    { label: "Email", href: "mailto:hello@noxframe.studio" },
+    {
+      id: "github",
+      label: "GitHub",
+      handle: "@willygailo",
+      href: "https://github.com/willygailo",
+      external: true,
+    },
+    {
+      id: "facebook",
+      label: "Facebook",
+      handle: "Willy Jr. Carnasa Gailo",
+      href: "https://web.facebook.com/https.willy.jr.carnasa.gailo2026.2027",
+      external: true,
+    },
+    {
+      id: "email",
+      label: "Email",
+      handle: "hello@noxframe.studio",
+      href: "mailto:hello@noxframe.studio",
+      external: false,
+    },
   ],
 };

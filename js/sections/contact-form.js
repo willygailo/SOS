@@ -1,6 +1,7 @@
 import { CONFIG } from "../config.js";
 import { SITE } from "../data/site.js";
 import { trackEvent } from "../core/analytics.js";
+import { renderSocialPills, renderFooterSocialLinks } from "../core/social-links.js";
 
 export function renderContactAndFooter() {
   const section = document.getElementById("contact");
@@ -18,6 +19,7 @@ export function renderContactAndFooter() {
             <span class="mono" style="font-size:var(--text-xs);color:var(--text-muted);">
               ${SITE.availability} · ${SITE.location}
             </span>
+            ${renderSocialPills(SITE.socials)}
           </div>
         </div>
 
@@ -150,12 +152,7 @@ export function renderContactAndFooter() {
   const footer = document.getElementById("site-footer");
   if (footer) {
     const year = new Date().getFullYear();
-    const linksHtml = SITE.socials
-      .map(
-        (s) =>
-          `<a href="${s.href}"${s.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : ""}>${s.label}</a>`
-      )
-      .join("");
+    const linksHtml = renderFooterSocialLinks(SITE.socials);
 
     footer.innerHTML = `
       <div class="container footer-inner">
