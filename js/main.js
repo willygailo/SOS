@@ -7,6 +7,71 @@ import { initArchDiagram } from "./arch-diagram.js";
 import { initScrollChoreography } from "./scroll-choreography.js";
 import { areaNumber, areaUnitLabel, getPrefs, initPreferencesDrawer } from "./preferences.js";
 
+const SOCIAL_ICONS = {
+  github: `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.21 23.89c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg>`,
+  facebook: `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13A22.7 22.7 0 0 0 14.31 4c-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32Z"/></svg>`,
+};
+
+function renderSocialLinks() {
+  const socials = DREAM_HOUSE.socials || [];
+  if (!socials.length) return;
+
+  // Owner signature 2-column commercial social cards
+  document.querySelectorAll("[data-social-cards]").forEach((host) => {
+    host.innerHTML = socials
+      .map(
+        (s) => `
+      <a class="social-card" href="${s.href}" target="_blank" rel="noopener noreferrer">
+        <span class="social-card-icon">${SOCIAL_ICONS[s.id] || ""}</span>
+        <span class="social-card-copy">
+          <strong>${s.label}</strong>
+          <small>${s.handle}</small>
+          <em>${s.role}</em>
+        </span>
+        <span class="social-card-arrow" aria-hidden="true">↗</span>
+      </a>`
+      )
+      .join("");
+  });
+
+  // Compact dark glass pills (Settings drawer + Mobile nav drawer)
+  document.querySelectorAll("[data-social-pills]").forEach((host) => {
+    host.innerHTML = socials
+      .map(
+        (s) => `
+      <a class="social-pill" href="${s.href}" target="_blank" rel="noopener noreferrer">
+        ${SOCIAL_ICONS[s.id] || ""}
+        <span>${s.label}</span>
+        <span aria-hidden="true">↗</span>
+      </a>`
+      )
+      .join("");
+  });
+
+  // Circular footer brand icons
+  document.querySelectorAll("[data-social-icons]").forEach((host) => {
+    host.innerHTML = socials
+      .map(
+        (s) => `
+      <a class="social-circle" href="${s.href}" target="_blank" rel="noopener noreferrer" aria-label="${s.label} — ${s.handle}" title="${s.label}">
+        ${SOCIAL_ICONS[s.id] || ""}
+      </a>`
+      )
+      .join("");
+  });
+
+  // Footer Connect column list + Back to Top
+  document.querySelectorAll("[data-social-list]").forEach((host) => {
+    host.innerHTML =
+      socials
+        .map(
+          (s) =>
+            `<li><a class="footer-social-link" href="${s.href}" target="_blank" rel="noopener noreferrer">${SOCIAL_ICONS[s.id] || ""}<span>${s.label}</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>`
+        )
+        .join("") + `<li><a href="#hero">Back to Top ↑</a></li>`;
+  });
+}
+
 function renderSections() {
   const { unit } = getPrefs();
 
@@ -340,6 +405,7 @@ function initReveals() {
 }
 
 renderSections();
+renderSocialLinks();
 const showToast = createToast();
 const copyShare = initShareButtons(showToast);
 const wishlist = initWishlist();

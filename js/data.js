@@ -10,9 +10,18 @@ export const DREAM_HOUSE = {
   locationNote: "Ridge Concept · Alpine Lake Elevation",
   tagline: "Architectural Future Residence",
   socials: [
-    { label: "GitHub", href: "https://github.com/willygailo" },
     {
+      id: "github",
+      label: "GitHub",
+      handle: "@willygailo",
+      role: "Code & Open Builds",
+      href: "https://github.com/willygailo",
+    },
+    {
+      id: "facebook",
       label: "Facebook",
+      handle: "Willy Jr. Carnasa Gailo",
+      role: "Updates & Personal Profile",
       href: "https://web.facebook.com/https.willy.jr.carnasa.gailo2026.2027",
     },
   ],

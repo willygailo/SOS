@@ -1784,6 +1784,184 @@ html[data-motion="reduced"] .marquee-track {
   box-shadow: 0 0 0 3px rgba(201, 153, 104, 0.28);
 }
 
+/* 12. Commercial Owner & Footer Social Identity */
+.owner-socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding-top: 0.35rem;
+}
+
+.social-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  color: var(--ink);
+  transition:
+    transform var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.social-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.social-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--obsidian);
+  color: var(--brass);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-dark);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.social-card:hover .social-card-icon {
+  background: var(--accent);
+  color: #fffaf3;
+}
+
+.social-card-copy {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.social-card-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.social-card-copy small {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-card-copy em {
+  font-style: normal;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.social-card-arrow {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.social-card:hover .social-card-arrow {
+  transform: translate(2px, -2px);
+  color: var(--accent);
+}
+
+.profile-social-pills,
+.drawer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.drawer-socials {
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.46rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-on-dark);
+  font-size: 0.74rem;
+  font-weight: 500;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.social-pill svg {
+  width: 15px;
+  height: 15px;
+  color: var(--brass);
+}
+
+.social-pill:hover {
+  border-color: var(--brass);
+  background: rgba(201, 153, 104, 0.14);
+}
+
+.footer-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.35rem;
+}
+
+.social-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark);
+  background: var(--obsidian-surface);
+  color: var(--ink-on-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.social-circle:hover {
+  border-color: var(--brass);
+  background: rgba(201, 153, 104, 0.16);
+  color: var(--brass);
+  transform: translateY(-2px);
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.footer-social-link svg {
+  width: 14px;
+  height: 14px;
+  color: var(--brass);
+}
+
+.footer-social-link .ext-arrow {
+  opacity: 0.6;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 600px) {
+  .owner-socials {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive adjustments for new commercial modules */
 @media (max-width: 1120px) {
   .materials-section .swatch-row {
