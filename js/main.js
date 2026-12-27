@@ -62,54 +62,157 @@ function renderSections() {
       .join("");
   }
 
-  // Interactive clickable material swatches
+  // Interactive tactile Material Sample Board
   const swatches = document.getElementById("swatch-row");
-  const swatchNote = document.getElementById("swatch-note-bar");
-  if (swatches) {
-    const updateNote = (sw) => {
-      if (!swatchNote) return;
-      swatchNote.innerHTML = `<div><strong>${sw.name}</strong> · <span style="opacity:0.75;">${sw.hex}</span></div><span>${sw.note}</span>`;
-    };
-
-    swatches.innerHTML = DREAM_HOUSE.swatches
-      .map(
-        (sw, idx) => `
-      <button type="button" class="swatch-chip${idx === 0 ? " is-active" : ""}" data-swatch="${idx}" data-reveal="pop" style="--stagger:${idx * 55}ms;" aria-pressed="${idx === 0}">
-        <span class="swatch-color" style="background:${sw.hex};" aria-hidden="true"></span>
-        <div>
-          <strong>${sw.name}</strong>
-          <span>${sw.hex}</span>
-        </div>
-      </button>`
-      )
-      .join("");
-    updateNote(DREAM_HOUSE.swatches[0]);
-
-    swatches.querySelectorAll("[data-swatch]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.swatch || 0);
-        swatches.querySelectorAll("[data-swatch]").forEach((b, i) => {
-          b.classList.toggle("is-active", i === idx);
-          b.setAttribute("aria-pressed", String(i === idx));
-        });
-        updateNote(DREAM_HOUSE.swatches[idx]);
-      });
-    });
-  }
-
+  const inspector = document.getElementById("material-inspector");
   const materials = document.getElementById("materials-grid");
-  if (materials) {
+
+  const renderCraftMatrix = (activeId = null) => {
+    if (!materials) return;
     materials.innerHTML = DREAM_HOUSE.materials
       .map(
         (g, idx) => `
       <div class="amenity-group" data-reveal="pop" style="--stagger:${idx * 90}ms;">
         <h3>${g.group}</h3>
         <ul class="amenity-list">
-          ${g.items.map((item) => `<li>${item}</li>`).join("")}
+          ${g.items
+            .map((entry) => {
+              const text = typeof entry === "string" ? entry : entry.text;
+              const mat = typeof entry === "string" ? "" : entry.mat;
+              const isMatch = Boolean(activeId && mat === activeId);
+              return `<li class="${isMatch ? "is-mat-match" : ""}" data-mat="${mat}">${text}</li>`;
+            })
+            .join("")}
         </ul>
       </div>`
       )
       .join("");
+  };
+
+  renderCraftMatrix(DREAM_HOUSE.swatches[0]?.id);
+
+  if (swatches) {
+    let activeIdx = 0;
+
+    const updateInspector = (sw, idx) => {
+      if (!inspector) return;
+      const num = String(idx + 1).padStart(2, "0");
+      const tot = String(DREAM_HOUSE.swatches.length).padStart(2, "0");
+      inspector.innerHTML = `
+        <div class="mat-insp-media">
+          <img class="mat-scene-img" src="${sw.scene}" alt="${sw.sceneLabel}" decoding="async" />
+          <span class="mat-scene-badge"><strong>In Situ</strong> ${sw.sceneLabel}</span>
+          <figure class="mat-loupe" aria-hidden="true">
+            <img src="${sw.texture}" alt="" decoding="async" />
+          </figure>
+        </div>
+        <div class="mat-insp-body">
+          <div class="mat-insp-top">
+            <span class="mat-insp-eyebrow">Sample ${num} / ${tot} · ${sw.category}</span>
+            <span class="mat-hex-chip">
+              <i style="background:${sw.hex};" aria-hidden="true"></i>${sw.hex}
+            </span>
+          </div>
+          <h3 class="mat-insp-title">${sw.name}</h3>
+          <p class="mat-insp-note">${sw.note}</p>
+          <div class="mat-specs-grid">
+            <div><span class="mat-spec-k">Finish</span><strong>${sw.finish}</strong></div>
+            <div><span class="mat-spec-k">Placement</span><strong>${sw.placement}</strong></div>
+            <div><span class="mat-spec-k">Aging &amp; Care</span><strong>${sw.aging}</strong></div>
+          </div>
+          <div class="mat-rooms">
+            ${sw.rooms.map((r) => `<span class="mat-room-pill">${r}</span>`).join("")}
+          </div>
+          <div class="mat-actions">
+            <button type="button" class="btn-primary mat-copy-btn" data-copy-hex="${sw.hex}">Copy Hex ${sw.hex}</button>
+            <button type="button" class="btn-ghost-light mat-jump-btn" data-jump-layer="${sw.layerId}">Inspect Layer in 3D →</button>
+          </div>
+        </div>`;
+
+      inspector.classList.remove("is-swapping");
+      void inspector.offsetWidth;
+      inspector.classList.add("is-swapping");
+
+      inspector.querySelector("[data-copy-hex]")?.addEventListener("click", async (e) => {
+        const hex = e.currentTarget.dataset.copyHex;
+        try {
+          await navigator.clipboard.writeText(hex);
+          showToast(`Copied ${sw.name} (${hex})`);
+        } catch {
+          showToast(`Color code: ${hex}`);
+        }
+      });
+
+      inspector.querySelector("[data-jump-layer]")?.addEventListener("click", (e) => {
+        const layerId = e.currentTarget.dataset.jumpLayer;
+        const archSection = document.getElementById("architecture-3d");
+        archSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          document.querySelector(`[data-focus-layer="${layerId}"]`)?.click();
+        }, 480);
+      });
+
+      // Highlight matching items in craft matrix without re-triggering reveal fade
+      if (materials) {
+        materials.querySelectorAll("[data-mat]").forEach((li) => {
+          li.classList.toggle("is-mat-match", li.dataset.mat === sw.id);
+        });
+      }
+    };
+
+    swatches.innerHTML = DREAM_HOUSE.swatches
+      .map(
+        (sw, idx) => `
+      <button
+        type="button"
+        role="option"
+        aria-selected="${idx === 0}"
+        class="swatch-chip${idx === 0 ? " is-active" : ""}"
+        data-swatch="${idx}"
+        data-reveal="pop"
+        style="--stagger:${idx * 50}ms;"
+      >
+        <span class="swatch-thumb">
+          <img src="${sw.texture}" alt="${sw.name} macro texture sample" loading="lazy" decoding="async" />
+          <span class="swatch-cat-tag">${sw.category}</span>
+        </span>
+        <span class="swatch-info">
+          <strong>${sw.name}</strong>
+          <span class="swatch-hex-line"><i style="background:${sw.hex};" aria-hidden="true"></i>${sw.hex}</span>
+        </span>
+      </button>`
+      )
+      .join("");
+
+    const selectSwatch = (idx) => {
+      activeIdx = (idx + DREAM_HOUSE.swatches.length) % DREAM_HOUSE.swatches.length;
+      swatches.querySelectorAll("[data-swatch]").forEach((b, i) => {
+        const on = i === activeIdx;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      updateInspector(DREAM_HOUSE.swatches[activeIdx], activeIdx);
+    };
+
+    swatches.querySelectorAll("[data-swatch]").forEach((btn) => {
+      btn.addEventListener("click", () => selectSwatch(Number(btn.dataset.swatch || 0)));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = (activeIdx + 1) % DREAM_HOUSE.swatches.length;
+          selectSwatch(next);
+          swatches.querySelector(`[data-swatch="${next}"]`)?.focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = (activeIdx - 1 + DREAM_HOUSE.swatches.length) % DREAM_HOUSE.swatches.length;
+          selectSwatch(prev);
+          swatches.querySelector(`[data-swatch="${prev}"]`)?.focus();
+        }
+      });
+    });
+
+    // Delay toast binding until showToast exists by calling initial render after init
+    queueMicrotask(() => updateInspector(DREAM_HOUSE.swatches[0], 0));
   }
 
   // Budget allocation stacked bar (illustrative percentages)

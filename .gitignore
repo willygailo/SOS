@@ -10,15 +10,31 @@ raw-assets/
 *.psd
 *.fig
 
-# Local dev dependencies & temp artifacts
+# Generated deploy archives (rebuild via scripts/export-zip.sh)
+kestrel-house-html.zip
+*.zip
+
+# Local dev dependencies, caches & temp artifacts
 node_modules/
+dist/
 tmp/
+.cache/
+__pycache__/
+*.py[cod]
+playwright-report/
+test-results/
 *.log
 npm-debug.log*
+*.bak
+*.orig
 
 # OS & editor files
 .DS_Store
 Thumbs.db
+ehthumbs.db
+desktop.ini
 .vscode/
 .idea/
 *.swp
+*.swo
+*~

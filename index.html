@@ -246,16 +246,24 @@
         </div>
       </section>
 
-      <!-- 06. Material & Palette Moodboard + Day-to-Night Lighting Scrubber -->
-      <section id="materials" class="section" style="background:var(--bg-deep);">
+      <!-- 06. Material & Palette Sample Board + Day ↔ Blue-Hour Comparator -->
+      <section id="materials" class="section materials-section">
         <div class="container">
-          <div class="section-header" data-reveal="pop">
-            <span class="eyebrow">Material System</span>
-            <h2 class="section-title">Tactile surfaces built to age with grace.</h2>
-            <p class="section-lead">Select any swatch below to inspect its architectural role in the build.</p>
+          <div class="materials-header" data-reveal="pop">
+            <div class="materials-header-left">
+              <span class="eyebrow">Material System</span>
+              <h2 class="section-title">Tactile surfaces built to age with grace.</h2>
+            </div>
+            <div class="materials-header-right">
+              <p class="section-lead">Inspect every curated finish up close alongside where it lives in the residence.</p>
+              <span class="materials-meta-pill">6 Curated Finishes · Select to Inspect</span>
+            </div>
           </div>
-          <div id="swatch-row" class="swatch-row"></div>
-          <div id="swatch-note-bar" class="swatch-note-bar" aria-live="polite"></div>
+
+          <div id="swatch-row" class="swatch-row" role="listbox" aria-label="Curated material finishes"></div>
+
+          <article id="material-inspector" class="mat-inspector" aria-live="polite"></article>
+
           <div id="materials-grid" class="amenities-grid"></div>
 
           <!-- Day ↔ Blue Hour Interactive Split-Curtain Comparison -->
