@@ -223,6 +223,10 @@ a {
   background: rgba(30, 27, 24, 0.04);
 }
 
+body.has-modal-open {
+  overflow: hidden;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(20px);

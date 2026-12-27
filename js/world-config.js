@@ -4,6 +4,7 @@
  * and hero-flight.js upgrades seamlessly from still previz to video scrub.
  */
 export const WORLD_CONFIG = {
+  enableVideoProbes: false, // Set true once GOP-8 clips are encoded into assets/video/world/
   crossfade: 0.14,
   scenes: [
     {

@@ -12,6 +12,7 @@ export function initGallery() {
       (item, idx) => `
       <button type="button" class="gallery-item${item.wide ? " is-wide" : ""}" data-idx="${idx}" aria-label="View photo: ${item.caption}">
         <img src="${item.src}" alt="${item.caption}" loading="lazy" decoding="async" />
+        <span class="gallery-tag">${item.tag || "View"}</span>
         <span class="gallery-caption">${item.caption}</span>
       </button>`
     )

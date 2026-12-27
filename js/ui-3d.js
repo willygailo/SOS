@@ -7,7 +7,6 @@ export function init3DCards() {
 
   const selectors = [
     ".stat-card",
-    ".spread-media",
     ".amenity-group",
     ".gallery-item",
     ".review-card",
@@ -30,7 +29,7 @@ export function init3DCards() {
     }
   });
 
-  if (reduce) {
+  if (reduce || document.documentElement.dataset.motion === "reduced") {
     cards.forEach((c) => c.classList.add("is-3d-in"));
     return;
   }

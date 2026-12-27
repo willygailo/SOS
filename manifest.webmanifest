@@ -1,0 +1,16 @@
+{
+  "name": "My Dream House — Future Residence",
+  "short_name": "Dream House",
+  "description": "Interactive 3D architecture diagram and commercial scroll showcase for my future residence.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#151310",
+  "theme_color": "#151310",
+  "icons": [
+    {
+      "src": "assets/images/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

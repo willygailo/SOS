@@ -1,30 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="signature" data-motion="cinematic" data-unit="sqft">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>My Dream House — Future Residence Reveal</title>
+    <title>My Dream House — 3D Architecture &amp; Future Residence Reveal</title>
     <meta
       name="description"
-      content="The architectural masterplan for my future residence: charred cedar, warm fieldstone, wide-plank oak, infinity water edge, and quiet alpine views."
+      content="Interactive 3D architectural masterplan for my future residence: charred cedar, hand-laid fieldstone, wide-plank oak, flush solar roof, infinity water edge, and commercial scroll reveal."
     />
     <meta name="theme-color" content="#151310" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="My Dream House — Future Residence Reveal" />
+    <meta
+      property="og:description"
+      content="Explore an exploded 3D house architecture diagram, day-to-night lighting study, material system, and commercial scroll tour."
+    />
     <meta property="og:image" content="assets/images/scenes/01-exterior.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preload" as="image" href="assets/images/scenes/01-exterior.webp" fetchpriority="high" />
     <link rel="preload" as="font" href="assets/fonts/fraunces-latin.woff2" type="font/woff2" crossorigin />
     <link rel="preload" as="font" href="assets/fonts/inter-latin.woff2" type="font/woff2" crossorigin />
 
-    <link rel="stylesheet" href="css/tokens.css?v=5" />
-    <link rel="stylesheet" href="css/base.css?v=5" />
-    <link rel="stylesheet" href="css/sections.css?v=5" />
-    <link rel="stylesheet" href="css/responsive.css?v=5" />
+    <link rel="stylesheet" href="css/tokens.css?v=6" />
+    <link rel="stylesheet" href="css/base.css?v=6" />
+    <link rel="stylesheet" href="css/sections.css?v=6" />
+    <link rel="stylesheet" href="css/features.css?v=6" />
+    <link rel="stylesheet" href="css/responsive.css?v=6" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "My Dream House — Future Residence Reveal",
+        "description": "Personal architectural future residence showcase featuring an exploded 3D house diagram and interactive scroll choreography.",
+        "author": {
+          "@type": "Person",
+          "name": "Willy Jr. Carnasa Gailo",
+          "sameAs": ["https://github.com/willygailo"]
+        }
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#vision">Skip to vision</a>
+
+    <!-- Hairline top scroll progress indicator -->
+    <div class="page-progress" aria-hidden="true"><div id="page-progress-bar"></div></div>
+
+    <!-- Floating Chapter Progress Dock (Desktop) -->
+    <nav class="chapter-dock" aria-label="Chapter progress">
+      <a class="chapter-dock-dot is-active" href="#hero" data-target="hero"><span class="dock-pip"></span><span class="dock-label">01 Tour</span></a>
+      <a class="chapter-dock-dot" href="#vision" data-target="vision"><span class="dock-pip"></span><span class="dock-label">02 Vision</span></a>
+      <a class="chapter-dock-dot" href="#architecture-3d" data-target="architecture-3d"><span class="dock-pip"></span><span class="dock-label">03 3D Plan</span></a>
+      <a class="chapter-dock-dot" href="#spaces" data-target="spaces"><span class="dock-pip"></span><span class="dock-label">04 Spaces</span></a>
+      <a class="chapter-dock-dot" href="#materials" data-target="materials"><span class="dock-pip"></span><span class="dock-label">05 Craft</span></a>
+      <a class="chapter-dock-dot" href="#gallery" data-target="gallery"><span class="dock-pip"></span><span class="dock-label">06 Lookbook</span></a>
+      <a class="chapter-dock-dot" href="#roadmap" data-target="roadmap"><span class="dock-pip"></span><span class="dock-label">07 Plan</span></a>
+      <a class="chapter-dock-dot" href="#owner" data-target="owner"><span class="dock-pip"></span><span class="dock-label">08 Owner</span></a>
+    </nav>
 
     <header class="site-header">
       <div class="container header-inner">
@@ -34,13 +70,27 @@
         </a>
         <nav class="nav-links" aria-label="Primary">
           <a href="#vision">Vision</a>
-          <a href="#spaces">Architecture</a>
+          <a href="#architecture-3d">3D Diagram</a>
+          <a href="#spaces">Chapters</a>
           <a href="#materials">Materials</a>
-          <a href="#gallery">Gallery</a>
+          <a href="#gallery">Lookbook</a>
           <a href="#roadmap">Masterplan</a>
-          <a href="#owner">Owner</a>
         </nav>
-        <div style="display:flex;align-items:center;gap:0.65rem;">
+        <div style="display:flex;align-items:center;gap:0.55rem;">
+          <button
+            type="button"
+            class="settings-trigger"
+            data-open-settings
+            aria-label="Open owner profile and settings"
+            aria-expanded="false"
+            aria-controls="settings-drawer"
+            title="Profile & Settings"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
           <button type="button" class="btn-primary header-cta" data-share-btn>Share Vision</button>
           <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
         </div>
@@ -50,27 +100,28 @@
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
       <button type="button" class="drawer-close" aria-label="Close menu">✕</button>
       <a href="#vision">Vision</a>
-      <a href="#spaces">Architecture</a>
+      <a href="#architecture-3d">3D Diagram</a>
+      <a href="#spaces">Chapters</a>
       <a href="#materials">Materials</a>
-      <a href="#gallery">Gallery</a>
+      <a href="#gallery">Lookbook</a>
       <a href="#roadmap">Masterplan</a>
       <a href="#owner">Owner</a>
     </nav>
 
     <main>
-      <!-- 01. Full-Bleed Architectural Walkthrough Hero (Headline fades cleanly after Frame 1) -->
+      <!-- 01. Full-Bleed Architectural Walkthrough Hero -->
       <section id="hero" class="hero-fly-track" aria-label="Future residence walkthrough">
         <div class="hero-fly-sticky">
           <div class="hero-fly-vignette" aria-hidden="true"></div>
           <div class="hero-opening-type">
             <div class="container hero-opening-inner">
               <div class="hero-opening-copy">
-                <span class="hero-eyebrow">My Future Residence</span>
+                <span class="hero-eyebrow">My Future Residence · MDH-01</span>
                 <h1>Built to outlast the noise.</h1>
                 <p>Charred cedar, hand-laid fieldstone, wide-plank oak, and a quiet ridge overlooking the water—the home I'm building toward.</p>
                 <div class="hero-opening-actions">
-                  <a class="btn-primary" href="#spaces">Explore the Plan</a>
-                  <a class="btn-ghost-light" href="#gallery">View All 8 Rooms</a>
+                  <a class="btn-primary" href="#architecture-3d">Explore 3D Architecture</a>
+                  <a class="btn-ghost-light" href="#gallery">View Lookbook</a>
                 </div>
               </div>
               <div class="hero-scroll-cue" aria-hidden="true">
@@ -79,14 +130,22 @@
               </div>
             </div>
           </div>
+          <div id="hero-stop-readout" class="hero-stop-readout" aria-live="polite">
+            <strong>01 / 06</strong><span>Approach</span>
+          </div>
           <div class="hero-progress-strip" aria-hidden="true"><div></div></div>
         </div>
       </section>
 
-      <!-- 02. Dark Obsidian Manifesto & Spec Bar -->
+      <!-- Kinetic Marquee Ribbon -->
+      <div class="marquee-band" aria-label="Architectural signatures">
+        <div id="marquee-track" class="marquee-track"></div>
+      </div>
+
+      <!-- 02. Dark Obsidian Manifesto & Animated Spec Counters -->
       <section id="vision" class="section section-obsidian">
         <div class="container">
-          <div class="manifesto-grid reveal">
+          <div class="manifesto-grid" data-reveal="pop">
             <div>
               <span class="eyebrow">The Vision</span>
               <h2 class="manifesto-title" style="margin-top:0.85rem;">One residence. Honest materials. Zero compromise.</h2>
@@ -99,21 +158,98 @@
         </div>
       </section>
 
-      <!-- 03. Asymmetric Magazine Room Spreads -->
+      <!-- 03. Curtain Split & Clip-Path Iris Combine Portal -->
+      <section id="combine-portal" class="combine-portal" aria-label="Architectural reveal transition">
+        <div class="combine-portal-sticky">
+          <div class="portal-aperture">
+            <img src="assets/images/scenes/07-dusk.webp" alt="Glowing dream house facade reflected across the twilight infinity pool" loading="lazy" />
+          </div>
+          <div class="portal-panel portal-panel-left" aria-hidden="true"><span>FORM</span></div>
+          <div class="portal-panel portal-panel-right" aria-hidden="true"><span>CALM</span></div>
+          <div class="portal-caption">
+            <span class="hero-eyebrow">Scroll Reveal · Form Meets Calm</span>
+            <h2>Every wall opens toward sky, stone, and water.</h2>
+            <div class="portal-chips">
+              <span class="portal-chip">Cantilevered Timber</span>
+              <span class="portal-chip">Passive Daylighting</span>
+              <span class="portal-chip">Blue-Hour Axis</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Interactive 3D Exploded House Architecture Diagram -->
+      <section id="architecture-3d" class="arch-3d-section" aria-label="Interactive 3D house architecture diagram">
+        <div id="arch-3d-track" class="arch-3d-track">
+          <div class="arch-3d-sticky">
+            <div class="container">
+              <div class="arch-top-bar">
+                <div>
+                  <span class="eyebrow">3D Architecture Diagram</span>
+                  <h2>Peel back every structural layer.</h2>
+                </div>
+                <div class="arch-controls-row" role="group" aria-label="3D view modes">
+                  <button type="button" class="arch-chip is-active" data-arch-mode="scroll" aria-pressed="true">Scroll Auto</button>
+                  <button type="button" class="arch-chip" data-arch-mode="assembled" aria-pressed="false">Assembled</button>
+                  <button type="button" class="arch-chip" data-arch-mode="exploded" aria-pressed="false">Exploded</button>
+                  <button type="button" class="arch-chip" data-arch-mode="xray" aria-pressed="false">X-Ray</button>
+                </div>
+              </div>
+
+              <div class="arch-stage-grid">
+                <div id="arch-viewport" class="arch-viewport" aria-label="3D isometric exploded house model — drag to orbit">
+                  <div class="arch-stage-hud">
+                    <span id="arch-stage-hint" class="arch-hud-pill">Assembled view — keep scrolling to peel layers apart</span>
+                    <button id="arch-reset-btn" type="button" class="arch-hud-btn">Reset Orbit</button>
+                  </div>
+                  <div id="arch-scene" class="arch-scene">
+                    <div id="arch-stack" class="arch-stack"></div>
+                  </div>
+                </div>
+
+                <div class="arch-inspector-col">
+                  <aside id="arch-inspector" class="arch-inspector" aria-live="polite"></aside>
+                  <div class="arch-slider-box">
+                    <div class="arch-slider-head">
+                      <label for="arch-explode-slider">Layer Separation</label>
+                      <strong id="arch-explode-val">0%</strong>
+                    </div>
+                    <input id="arch-explode-slider" class="arch-range" type="range" min="0" max="100" value="0" />
+                  </div>
+                </div>
+              </div>
+
+              <div id="arch-layer-tabs" class="arch-layer-tabs" role="group" aria-label="Inspect house layer"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="schedule-panel" data-reveal="pop">
+            <div class="schedule-head">
+              <h3>Spatial Room Schedule</h3>
+              <span>Toggle sq ft / m² inside Profile &amp; Settings ↗</span>
+            </div>
+            <div id="room-schedule-body" class="schedule-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Asymmetric Magazine Room Spreads (Slide-Left / Slide-Right) -->
       <section id="spaces" class="section">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="eyebrow">Architecture</span>
+          <div class="section-header" data-reveal="pop">
+            <span class="eyebrow">Architecture Chapters</span>
             <h2 class="section-title">Three signature chapters of the plan.</h2>
           </div>
           <div id="spaces-grid" class="spread-list"></div>
         </div>
       </section>
 
-      <!-- 04. Material & Palette Moodboard (Clickable Swatches) -->
+      <!-- 06. Material & Palette Moodboard + Day-to-Night Lighting Scrubber -->
       <section id="materials" class="section" style="background:var(--bg-deep);">
         <div class="container">
-          <div class="section-header reveal">
+          <div class="section-header" data-reveal="pop">
             <span class="eyebrow">Material System</span>
             <h2 class="section-title">Tactile surfaces built to age with grace.</h2>
             <p class="section-lead">Select any swatch below to inspect its architectural role in the build.</p>
@@ -121,48 +257,98 @@
           <div id="swatch-row" class="swatch-row"></div>
           <div id="swatch-note-bar" class="swatch-note-bar" aria-live="polite"></div>
           <div id="materials-grid" class="amenities-grid"></div>
-        </div>
-      </section>
 
-      <!-- 05. Bento Architectural Gallery -->
-      <section id="gallery" class="section">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="eyebrow">Full Residence Lookbook</span>
-            <h2 class="section-title">Every elevation, room, and twilight reflection.</h2>
-            <p class="section-lead">Select any frame for full-resolution inspection.</p>
+          <!-- Day ↔ Blue Hour Interactive Split-Curtain Comparison -->
+          <div id="day-night-scrubber" class="daylight-card" data-reveal="pop">
+            <div class="daylight-stage">
+              <img src="assets/images/scenes/01-exterior.webp" alt="Morning daylight elevation of the residence" loading="lazy" />
+              <img id="daylight-dusk-img" src="assets/images/scenes/07-dusk.webp" alt="Blue-hour twilight elevation glowing across the pool deck" loading="lazy" />
+              <span id="daylight-divider" class="daylight-divider" aria-hidden="true"><span>↔</span></span>
+              <div class="daylight-hud">
+                <span class="daylight-badge"><strong id="daylight-label">Day ↔ Dusk Compare</strong> <span id="daylight-time">2:00 PM</span></span>
+                <svg class="solar-arc" viewBox="0 0 200 72" fill="none" aria-hidden="true">
+                  <path d="M22 62 A78 46 0 0 1 178 62" stroke="rgba(255,250,243,0.38)" stroke-width="1.4" stroke-dasharray="4 4" />
+                  <line x1="12" y1="62" x2="188" y2="62" stroke="rgba(255,250,243,0.22)" stroke-width="1" />
+                  <circle id="solar-arc-dot" cx="100" cy="16" r="6" fill="#e8b473" />
+                </svg>
+              </div>
+            </div>
+            <div class="daylight-bar">
+              <div class="daylight-presets" role="group" aria-label="Day and Dusk views">
+                <button type="button" class="arch-chip" data-light-preset="0">Full Daylight</button>
+                <button type="button" class="arch-chip is-active" data-light-preset="50">Split Compare</button>
+                <button type="button" class="arch-chip" data-light-preset="100">Full Blue Hour</button>
+              </div>
+              <div class="daylight-slider-wrap">
+                <span>Day</span>
+                <input id="daylight-slider" class="arch-range" type="range" min="0" max="100" value="50" aria-label="Drag divider between daylight and blue-hour view" />
+                <span>Dusk</span>
+              </div>
+            </div>
           </div>
-          <div id="gallery-grid" class="gallery-grid"></div>
         </div>
       </section>
 
-      <!-- 06. Full-Bleed Twilight Pause Banner -->
-      <section class="twilight-banner" aria-label="Evening perspective">
-        <img src="assets/images/scenes/07-dusk.webp" alt="Evening twilight reflection across the infinity water edge toward the glowing house" loading="lazy" />
-        <div class="twilight-banner-inner reveal">
-          <span class="hero-eyebrow">Blue-Hour Perspective</span>
-          <h2>One ridge. Six spaces. Built for decades.</h2>
+      <!-- 07. Sticky Horizontal-Scroll Commercial Lookbook -->
+      <section id="gallery" class="gallery-scroll-track-shell" aria-label="Full residence lookbook">
+        <div id="gallery-scroll-track" class="gallery-scroll-track">
+          <div class="gallery-sticky">
+            <div class="container">
+              <div class="gallery-header-row">
+                <div class="section-header" style="margin-bottom:0;" data-reveal="pop">
+                  <span class="eyebrow">Full Residence Lookbook</span>
+                  <h2 class="section-title">Every elevation, room, and twilight reflection.</h2>
+                  <p class="section-lead">Scroll horizontally through all 8 frames—or click any card for full-resolution inspection.</p>
+                </div>
+                <div class="gallery-progress-meta" aria-hidden="true">
+                  <span id="gallery-progress-count">01 / 08</span>
+                  <span class="gallery-progress-bar"><span id="gallery-progress-fill"></span></span>
+                </div>
+              </div>
+              <div class="gallery-viewport">
+                <div id="gallery-grid" class="gallery-grid"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 07. Dark Horizontal Build Masterplan + Interactive Future Specs -->
+      <!-- 08. Dark Horizontal Build Masterplan, Budget Split & Categorized Specs -->
       <section id="roadmap" class="section section-obsidian">
         <div class="container">
-          <div class="section-header reveal">
+          <div class="section-header" data-reveal="pop">
             <span class="eyebrow">Build Masterplan</span>
             <h2 class="section-title">From digital vision to real stone &amp; timber.</h2>
           </div>
           <div id="roadmap-timeline" class="timeline-grid"></div>
 
-          <div class="wishlist-card">
+          <div class="budget-card" data-reveal="pop">
+            <div class="budget-head">
+              <h3>Illustrative Build Allocation</h3>
+              <span>Concept percentage split only — not a contractor quote</span>
+            </div>
+            <div id="budget-bar" class="budget-bar" role="img" aria-label="Illustrative percentage split across foundation, envelope, interiors, pool, and solar"></div>
+            <div id="budget-legend" class="budget-legend"></div>
+          </div>
+
+          <div class="wishlist-card" data-reveal="pop">
             <div class="wishlist-header">
               <h3 style="font-size:1.45rem;">Future Feature Specs</h3>
               <span id="wishlist-count" class="wishlist-count">0 of 0 locked in</span>
             </div>
-            <p style="font-size:var(--text-sm);">Track ideas and future room upgrades directly in this browser.</p>
+            <div class="wishlist-toolbar">
+              <div id="wishlist-filters" class="wishlist-filters" role="group" aria-label="Filter feature specs">
+                <button type="button" class="arch-chip is-active" data-wishlist-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="arch-chip" data-wishlist-filter="open" aria-pressed="false">Open</button>
+                <button type="button" class="arch-chip" data-wishlist-filter="done" aria-pressed="false">Locked In</button>
+              </div>
+              <button type="button" class="arch-chip" data-export-btn>Export .md Brief ↓</button>
+            </div>
             <form id="wishlist-form" class="wishlist-form">
               <label class="sr-only" for="wishlist-input">Add a future house specification</label>
               <input id="wishlist-input" type="text" placeholder="e.g. Rooftop stargazing deck or cedar sauna..." autocomplete="off" />
+              <label class="sr-only" for="wishlist-category">Spec category</label>
+              <select id="wishlist-category" class="wishlist-select"></select>
               <button type="submit" class="btn-primary wishlist-add-btn">Add Spec</button>
             </form>
             <ul id="wishlist-items" class="wishlist-items"></ul>
@@ -170,10 +356,10 @@
         </div>
       </section>
 
-      <!-- 08. Daily Rhythm -->
+      <!-- 09. Daily Rhythm -->
       <section id="rituals" class="section">
         <div class="container">
-          <div class="section-header reveal">
+          <div class="section-header" data-reveal="pop">
             <span class="eyebrow">Daily Rhythm</span>
             <h2 class="section-title">Designed around how real days unfold.</h2>
           </div>
@@ -181,17 +367,17 @@
         </div>
       </section>
 
-      <!-- 09. Owner Signature Press Block -->
+      <!-- 10. Owner Signature Press Block -->
       <section id="owner" class="section" style="background:var(--bg-deep);">
         <div class="container host-grid">
-          <figure class="host-media">
+          <figure class="host-media" data-reveal="slide-left">
             <img src="assets/images/scenes/08-detail.webp" alt="Hand-laid fieldstone hearth, glowing cedar fire, amber glass pendants, and white-oak lounge table" loading="lazy" />
           </figure>
-          <div class="host-copy reveal">
+          <div class="host-copy" data-reveal="slide-right">
             <span class="eyebrow">The Vision Behind the Build</span>
             <h2 class="section-title">Not a flex for strangers. A standard for my future.</h2>
-            <p>
-              I built this showcase to turn an idea in my head into something concrete I can stand behind, refine, and share—clean architecture, calm lighting, and the discipline to build it right when the time comes.
+            <p id="profile-note-preview">
+              Quiet ridge house built around natural light, honest timber, and room for deep work.
             </p>
             <div class="owner-signature">
               <div class="owner-name">
@@ -200,8 +386,8 @@
               </div>
               <div class="owner-actions">
                 <button type="button" class="btn-primary" data-share-btn>Share Vision</button>
+                <button type="button" class="btn-secondary" data-open-settings>Profile &amp; Settings</button>
                 <a class="btn-secondary" href="https://github.com/willygailo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a class="btn-secondary" href="https://web.facebook.com/https.willy.jr.carnasa.gailo2026.2027" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
               </div>
             </div>
           </div>
@@ -209,7 +395,7 @@
       </section>
     </main>
 
-    <!-- 10. Multi-Column Flagship Footer -->
+    <!-- 11. Multi-Column Flagship Footer -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
@@ -218,12 +404,13 @@
               <img src="assets/images/brand/favicon.svg" alt="" width="24" height="24" style="border-radius:6px;" />
               <span>My Dream House</span>
             </a>
-            <p>A personal flagship residence reveal showcasing the architecture, materials, and masterplan I'm building toward.</p>
+            <p>A personal flagship residence reveal showcasing the 3D architecture, materials, and masterplan I'm building toward.</p>
           </div>
           <div class="footer-col">
             <h4>Residence</h4>
             <ul>
               <li><a href="#vision">The Vision</a></li>
+              <li><a href="#architecture-3d">3D Diagram</a></li>
               <li><a href="#spaces">Architecture</a></li>
               <li><a href="#rituals">Daily Rhythm</a></li>
             </ul>
@@ -247,13 +434,66 @@
         </div>
         <div class="footer-bottom">
           <span>© 2026 Willy Jr. Carnasa Gailo — My Dream House</span>
-          <span>Personal Future Residence Showcase</span>
+          <span>Pure HTML5 · CSS3 · Vanilla ES Modules</span>
         </div>
       </div>
     </footer>
 
+    <!-- Slide-Over Owner Profile & Preferences Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside id="settings-drawer" class="settings-drawer" aria-label="Owner profile and site settings" aria-hidden="true">
+      <div class="drawer-head">
+        <h2>Profile &amp; Settings</h2>
+        <button type="button" class="drawer-x" data-close-settings aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-top">
+          <div class="profile-avatar" aria-hidden="true">WG</div>
+          <div>
+            <strong>Willy Jr. Carnasa Gailo</strong>
+            <small>Owner Profile · MDH-01 Vision</small>
+          </div>
+        </div>
+        <label class="pref-label" for="owner-note-input">Vision Statement</label>
+        <textarea id="owner-note-input" class="profile-note-box" maxlength="180" aria-label="Edit personal residence vision note"></textarea>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Theme Mood</span>
+        <div class="pref-seg" role="group" aria-label="Theme selection">
+          <button type="button" class="pref-btn" data-pref-theme="signature">Signature</button>
+          <button type="button" class="pref-btn" data-pref-theme="daylight">Daylight</button>
+          <button type="button" class="pref-btn" data-pref-theme="blueprint">Blueprint</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Area Units</span>
+        <div class="pref-seg is-two" role="group" aria-label="Area unit selection">
+          <button type="button" class="pref-btn" data-pref-unit="sqft">Imperial (sq ft)</button>
+          <button type="button" class="pref-btn" data-pref-unit="sqm">Metric (m²)</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Scroll Choreography</span>
+        <div class="pref-seg" role="group" aria-label="Motion intensity">
+          <button type="button" class="pref-btn" data-pref-motion="cinematic">Cinematic</button>
+          <button type="button" class="pref-btn" data-pref-motion="subtle">Subtle</button>
+          <button type="button" class="pref-btn" data-pref-motion="reduced">Minimal</button>
+        </div>
+      </div>
+
+      <div class="drawer-actions">
+        <button type="button" class="btn-primary" data-action-export>Export .md Spec Brief ↓</button>
+        <button type="button" class="btn-secondary" data-action-share>Copy Share Vision Link</button>
+        <button type="button" class="btn-secondary" data-action-reset>Reset Saved Preferences &amp; Specs</button>
+      </div>
+    </aside>
+
     <div id="share-toast" class="toast" role="status" aria-live="polite"></div>
     <dialog id="gallery-lightbox" class="lightbox" aria-label="Full resolution photo viewer"></dialog>
-    <script type="module" src="js/main.js?v=5"></script>
+    <script type="module" src="js/main.js?v=6"></script>
   </body>
 </html>

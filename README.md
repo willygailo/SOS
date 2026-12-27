@@ -1,15 +1,15 @@
 # My Dream House — Commercial Flagship Residence Page
 
-Zero-build **HTML5, CSS3, and vanilla ES Modules** architectural showcase featuring a full-bleed photorealistic room walkthrough, alternating Obsidian ↔ Warm Linen commercial rhythm, 3D scroll-depth card tilt, clickable material swatches, bento gallery lightbox, horizontal masterplan timeline, `localStorage` future feature specs, and a **Share Vision** link-copy button.
+Zero-build **HTML5, CSS3, and vanilla ES Modules** architectural showcase featuring a full-bleed photorealistic room walkthrough, split-curtain iris combine reveal, **interactive 3D exploded house architecture diagram**, kinetic material marquee, day-to-night lighting scrubber, sticky horizontal-scroll lookbook, **Owner Profile & Settings drawer** (theme moods, `sq ft ↔ m²`, motion intensity), budget allocation split, categorized `localStorage` feature specs with `.md` export, and SEO/PWA metadata.
 
 ## Folder Structure
 
-- `index.html`, `404.html`, `.htaccess` — semantic HTML shell, SEO/OG tags, and Apache MIME/cache headers
+- `index.html`, `404.html`, `.htaccess`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml` — semantic HTML shell, JSON-LD/OG tags, PWA manifest, and Apache headers
 - `assets/images/scenes/` — 8 architectural renders (`01`–`08`, optimized WebP)
 - `assets/images/brand/` — favicon SVG
 - `assets/fonts/` — self-hosted variable `Fraunces` and `Inter` WOFF2 fonts
-- `css/` — `tokens.css`, `base.css`, `sections.css`, `responsive.css`
-- `js/` — `data.js`, `world-config.js`, `hero-flight.js`, `ui-3d.js`, `gallery.js`, `wishlist.js`, `main.js`, `scrub-engine.js`
+- `css/` — `tokens.css`, `base.css`, `sections.css`, `features.css`, `responsive.css`
+- `js/` — `data.js`, `preferences.js`, `world-config.js`, `hero-flight.js`, `arch-diagram.js`, `scroll-choreography.js`, `ui-3d.js`, `gallery.js`, `wishlist.js`, `main.js`, `scrub-engine.js`
 - `scripts/` — local dev helpers (`serve.sh`, `export-zip.sh`, `encode-clips.sh`, `extract-seams.sh`)
 - `kestrel-house-html.zip` — packaged static deploy archive (`public_html/` ready)
 
@@ -19,7 +19,7 @@ Zero-build **HTML5, CSS3, and vanilla ES Modules** architectural showcase featur
 bash scripts/serve.sh 8090
 ```
 
-Open `http://localhost:8090` (served with `Cache-Control: no-store` for instant reloads).
+Open `http://localhost:8090` (served with `Cache-Control: no-store`).
 
 ## Owner
 

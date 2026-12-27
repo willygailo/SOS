@@ -1,4 +1,4 @@
-/* My Dream House — Commercial Flagship Architectural Palette */
+/* My Dream House — Commercial Flagship Architectural Palette & Themes */
 @font-face {
   font-family: "Fraunces";
   src: url("../assets/fonts/fraunces-latin.woff2") format("woff2");
@@ -18,7 +18,7 @@
 :root {
   color-scheme: light;
 
-  /* Alternating Obsidian & Warm Linen commercial palette */
+  /* Signature Obsidian & Warm Linen commercial palette */
   --bg: #f4efe6;
   --bg-deep: #eae1d2;
   --surface: #fcf9f4;
@@ -28,7 +28,7 @@
   --ink: #1b1815;
   --ink-muted: #655e56;
   --ink-on-dark: #f6f1e8;
-  --ink-on-dark-muted: rgba(246, 241, 232, 0.7);
+  --ink-on-dark-muted: rgba(246, 241, 232, 0.72);
   --accent: #8f5e34;
   --accent-hover: #754b27;
   --brass: #c99968;
@@ -63,6 +63,36 @@
   --radius-pill: 999px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --t-fast: 180ms;
   --t-med: 440ms;
+}
+
+/* Alternate Theme Mood: Daylight Editorial */
+html[data-theme="daylight"] {
+  --bg: #f8f6f2;
+  --bg-deep: #efece6;
+  --surface: #ffffff;
+  --obsidian: #24211d;
+  --obsidian-surface: #2f2b26;
+  --accent: #7a5230;
+  --brass: #d4a672;
+}
+
+/* Alternate Theme Mood: Architect Blueprint */
+html[data-theme="blueprint"] {
+  --bg: #eef2f6;
+  --bg-deep: #e2e8f0;
+  --surface: #f8fafc;
+  --obsidian: #0f1b2a;
+  --obsidian-surface: #16263b;
+  --surface-dark: #102032;
+  --ink: #0f1d2e;
+  --ink-muted: #4b5e73;
+  --accent: #2c6e91;
+  --accent-hover: #215470;
+  --brass: #6cb4d4;
+  --sage: #1e4b59;
+  --border: rgba(15, 29, 46, 0.14);
+  --border-strong: rgba(15, 29, 46, 0.28);
 }

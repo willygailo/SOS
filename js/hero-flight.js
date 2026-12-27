@@ -56,6 +56,15 @@ export function initHeroFlight() {
   sticky.appendChild(rail);
 
   const progressBar = sticky.querySelector(".hero-progress-strip");
+  const stopReadout = document.getElementById("hero-stop-readout");
+  const updateStopReadout = (idx) => {
+    if (!stopReadout) return;
+    const b = bands[idx];
+    const num = String(idx + 1).padStart(2, "0");
+    const tot = String(bands.length).padStart(2, "0");
+    stopReadout.innerHTML = `<strong>${num} / ${tot}</strong><span>${b.label}</span>`;
+  };
+  updateStopReadout(0);
 
   let activeIdx = 0;
   let targetP = 0;
@@ -67,7 +76,7 @@ export function initHeroFlight() {
   let rafId = null;
 
   const probeAndLoadBlob = (band) => {
-    if (reduce || band.loading || !band.clip) return;
+    if (!WORLD_CONFIG.enableVideoProbes || reduce || band.loading || !band.clip) return;
     band.loading = true;
     fetch(band.clip, { method: "HEAD" })
       .then((res) => (res.ok ? fetch(band.clip) : null))
@@ -143,6 +152,7 @@ export function initHeroFlight() {
 
     if (nextActive !== activeIdx) {
       activeIdx = nextActive;
+      updateStopReadout(activeIdx);
       rail.querySelectorAll(".flight-dot").forEach((dot, i) => {
         dot.classList.toggle("is-active", i === activeIdx);
       });
