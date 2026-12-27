@@ -1,0 +1,68 @@
+/* My Dream House — Commercial Flagship Architectural Palette */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Alternating Obsidian & Warm Linen commercial palette */
+  --bg: #f4efe6;
+  --bg-deep: #eae1d2;
+  --surface: #fcf9f4;
+  --obsidian: #151310;
+  --obsidian-surface: #1f1c18;
+  --surface-dark: #1c1a17;
+  --ink: #1b1815;
+  --ink-muted: #655e56;
+  --ink-on-dark: #f6f1e8;
+  --ink-on-dark-muted: rgba(246, 241, 232, 0.7);
+  --accent: #8f5e34;
+  --accent-hover: #754b27;
+  --brass: #c99968;
+  --sage: #2f4536;
+  --sage-ink: #edf4ee;
+  --border: rgba(27, 24, 21, 0.12);
+  --border-strong: rgba(27, 24, 21, 0.24);
+  --border-dark: rgba(246, 241, 232, 0.14);
+  --shadow-card: 0 26px 64px -26px rgba(21, 19, 16, 0.34), 0 4px 12px rgba(21, 19, 16, 0.08);
+  --shadow-soft: 0 14px 36px -22px rgba(21, 19, 16, 0.2);
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.16vw, 0.96rem);
+  --text-base: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
+  --text-md: clamp(1.12rem, 1.02rem + 0.38vw, 1.32rem);
+  --text-lg: clamp(1.48rem, 1.24rem + 0.9vw, 2.2rem);
+  --text-xl: clamp(2.2rem, 1.5rem + 2.5vw, 3.85rem);
+  --text-hero: clamp(2.85rem, 1.8rem + 4.3vw, 5.4rem);
+
+  /* Layout */
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 4.2vw, 3.75rem);
+  --header-h: 72px;
+  --section-py: clamp(4.75rem, 8.8vw, 8.25rem);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-med: 440ms;
+}
