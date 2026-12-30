@@ -6,16 +6,17 @@ import {
   CONCRETE_MIXES,
   CONSTRUCTION_TOOLS,
   DESIGN_RULES,
+  GRADE_LABELS,
   HOUSEHOLD_ITEMS,
+  LAYER_NAMES,
   MATERIALS_BOM,
   MATERIAL_CATEGORIES,
   PALETTE_60_30_10,
-  TROPICAL_PH_TIPS,
-  UI_COPY,
+  TROPICAL_TIPS,
 } from "./blueprint-data.js";
 import { renderBlueprintSvg } from "./blueprint-svgs.js";
 
-const STORAGE_KEY = "mdh-blueprint-state-v1";
+const STORAGE_KEY = "mdh-blueprint-state-v2";
 const PREFS_KEY = "mdh-preferences-v1";
 
 function loadInitialUnit() {
@@ -33,11 +34,10 @@ function loadInitialUnit() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("mdh-blueprint-state-v1");
     if (raw) {
       const parsed = JSON.parse(raw);
       return {
-        lang: parsed.lang === "en" ? "en" : "tl",
         unit: parsed.unit === "sqft" ? "sqft" : parsed.unit === "sqm" ? "sqm" : loadInitialUnit(),
         grade: ["standard", "mid", "signature"].includes(parsed.grade) ? parsed.grade : "signature",
         areaSqm: Number.isFinite(parsed.areaSqm) ? Math.min(260, Math.max(100, parsed.areaSqm)) : BASE_AREA_SQM,
@@ -50,7 +50,6 @@ function loadState() {
     // Fallback below
   }
   return {
-    lang: "tl",
     unit: loadInitialUnit(),
     grade: "signature",
     areaSqm: BASE_AREA_SQM,
@@ -128,45 +127,13 @@ function scaleQty(item, targetSqm) {
 }
 
 /* =====================================================================
- * Static UI Copy Sync (TL ↔ EN)
+ * Unit & Grade UI Sync
  * ===================================================================== */
-function applyTranslations() {
-  const t = UI_COPY[state.lang];
-  document.documentElement.lang = state.lang;
+function syncControls() {
   document.documentElement.dataset.unit = state.unit;
 
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.dataset.i18n;
-    const val = key.split(".").reduce((acc, k) => acc?.[k], t);
-    if (typeof val === "string") el.textContent = val;
-  });
-
-  ["a101", "a102", "a103", "a104", "a105", "a106"].forEach((sid) => {
-    const sec = t.sections[sid];
-    const c = document.querySelector(`[data-section-code="${sid}"]`);
-    const h = document.querySelector(`[data-section-title="${sid}"]`);
-    const p = document.querySelector(`[data-section-lead="${sid}"]`);
-    if (c) c.textContent = sec.code;
-    if (h) h.textContent = sec.title;
-    if (p) p.textContent = sec.lead;
-  });
-
-  const fS = document.getElementById("bp-furn-search");
-  const tS = document.getElementById("bp-tools-search");
-  const mS = document.getElementById("bp-mat-search");
-  if (fS) fS.placeholder = t.controls.searchFurniture;
-  if (tS) tS.placeholder = t.controls.searchTools;
-  if (mS) mS.placeholder = t.controls.searchMaterials;
-
   document.querySelectorAll("[data-grade]").forEach((btn) => {
-    btn.textContent = t.controls.grades[btn.dataset.grade];
     const on = btn.dataset.grade === state.grade;
-    btn.classList.toggle("is-active", on);
-    btn.setAttribute("aria-pressed", String(on));
-  });
-
-  document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
-    const on = btn.dataset.langToggle === state.lang;
     btn.classList.toggle("is-active", on);
     btn.setAttribute("aria-pressed", String(on));
   });
@@ -226,7 +193,6 @@ function renderSubsheetTabs() {
 function renderLayerToggles() {
   const wrap = document.getElementById("bp-layer-toggles");
   if (!wrap) return;
-  const names = UI_COPY[state.lang].layerNames;
   wrap.innerHTML = Object.keys(layersOn)
     .map(
       (key) => `
@@ -235,7 +201,7 @@ function renderLayerToggles() {
         class="bp-layer-pill${layersOn[key] ? " is-on" : ""}"
         data-toggle-layer="${key}"
         aria-pressed="${layersOn[key]}"
-      >${escapeHtml(names[key])}</button>`
+      >${escapeHtml(LAYER_NAMES[key])}</button>`
     )
     .join("");
 
@@ -275,71 +241,66 @@ function renderBlueprintCanvas() {
   syncLayerClasses();
   applyTransform();
 
-  const bindHotspots = () => {
-    stage.querySelectorAll("[data-hotspot]").forEach((node) => {
-      node.classList.toggle("is-selected", node.dataset.hotspot === activeHotspotId);
-      const select = () => {
-        activeHotspotId = node.dataset.hotspot;
-        stage.querySelectorAll("[data-hotspot]").forEach((n) => {
-          n.classList.toggle("is-selected", n.dataset.hotspot === activeHotspotId);
-        });
-        renderInspector();
-      };
-      node.addEventListener("click", (e) => {
-        e.stopPropagation();
-        select();
+  stage.querySelectorAll("[data-hotspot]").forEach((node) => {
+    node.classList.toggle("is-selected", node.dataset.hotspot === activeHotspotId);
+    const select = () => {
+      activeHotspotId = node.dataset.hotspot;
+      stage.querySelectorAll("[data-hotspot]").forEach((n) => {
+        n.classList.toggle("is-selected", n.dataset.hotspot === activeHotspotId);
       });
-      node.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          select();
-        }
-      });
+      renderInspector();
+    };
+    node.addEventListener("click", (e) => {
+      e.stopPropagation();
+      select();
     });
-  };
-  bindHotspots();
+    node.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        select();
+      }
+    });
+  });
 }
 
 function renderInspector() {
   const box = document.getElementById("bp-inspector");
   if (!box) return;
-  const t = UI_COPY[state.lang].inspectorLabels;
   const spot = BLUEPRINT_HOTSPOTS[activeHotspotId];
 
   if (!spot) {
-    const empty = UI_COPY[state.lang];
     box.innerHTML = `
-      <span class="bp-insp-code">${escapeHtml(empty.inspectorEmptyEyebrow)}</span>
-      <h3>${escapeHtml(empty.inspectorEmptyTitle)}</h3>
-      <p>${escapeHtml(empty.inspectorEmptyCopy)}</p>`;
+      <span class="bp-insp-code">Sheet Overview</span>
+      <h3>Select a zone on the drawing</h3>
+      <p>Click any room, stair, kitchen island, foundation footing, solar roof, or pool edge on the blueprint to view exact dimensions, furniture list, layout rules, and design tips.</p>`;
     return;
   }
 
   const areaStr = spot.areaSqm ? formatAreaSingle(spot.areaSqm) : "";
   box.innerHTML = `
     <span class="bp-insp-code">${escapeHtml(spot.code)} · ${escapeHtml(spot.elevation)}</span>
-    <h3>${escapeHtml(spot.title[state.lang])}</h3>
+    <h3>${escapeHtml(spot.title)}</h3>
     <div class="bp-insp-kv">
-      <div><small>${escapeHtml(t.size)}</small><strong>${escapeHtml(spot.sizeM)}${areaStr ? ` · ${escapeHtml(areaStr)}` : ""}</strong></div>
-      <div><small>${escapeHtml(t.elevation)}</small><strong>${escapeHtml(spot.elevation)}</strong></div>
+      <div><small>Size / Area</small><strong>${escapeHtml(spot.sizeM)}${areaStr ? ` · ${escapeHtml(areaStr)}` : ""}</strong></div>
+      <div><small>Elevation / Height</small><strong>${escapeHtml(spot.elevation)}</strong></div>
     </div>
     <div class="bp-insp-block">
-      <h4>${escapeHtml(t.spec)}</h4>
-      <p>${escapeHtml(spot.spec[state.lang])}</p>
+      <h4>Primary Spec</h4>
+      <p>${escapeHtml(spot.spec)}</p>
     </div>
     <div class="bp-insp-block">
-      <h4>${escapeHtml(t.furniture)}</h4>
-      <ul>${spot.furniture[state.lang].map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+      <h4>Household Items &amp; Fixtures</h4>
+      <ul>${spot.furniture.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
     </div>
     <div class="bp-insp-block">
-      <h4>${escapeHtml(t.arrange)}</h4>
-      <p>${escapeHtml(spot.arrange[state.lang])}</p>
+      <h4>How to Arrange (Layout Rule)</h4>
+      <p>${escapeHtml(spot.arrange)}</p>
     </div>
     <div class="bp-insp-block">
-      <h4>${escapeHtml(t.design)}</h4>
-      <p>${escapeHtml(spot.design[state.lang])}</p>
+      <h4>How to Design &amp; Style</h4>
+      <p>${escapeHtml(spot.design)}</p>
     </div>
-    <button type="button" class="bp-insp-jump" data-jump-matcat="${escapeHtml(spot.matCat)}">${escapeHtml(t.jumpMaterials)}</button>`;
+    <button type="button" class="bp-insp-jump" data-jump-matcat="${escapeHtml(spot.matCat)}">View in Materials &amp; BOM →</button>`;
 
   box.querySelector("[data-jump-matcat]")?.addEventListener("click", (e) => {
     matCatFilter = e.currentTarget.dataset.jumpMatcat;
@@ -352,19 +313,18 @@ function renderInspector() {
 function renderTitleBlock() {
   const wrap = document.getElementById("bp-title-block");
   if (!wrap) return;
-  const tb = UI_COPY[state.lang].titleBlock;
   const sheet = BLUEPRINT_SHEETS.find((s) => s.id === activeSheetId) || BLUEPRINT_SHEETS[1];
   wrap.innerHTML = `
     <div class="bp-tb-grid">
-      <div class="bp-tb-cell full"><small>${escapeHtml(tb.project)}</small><strong>MDH-01 · MY DREAM HOUSE</strong></div>
-      <div class="bp-tb-cell"><small>${escapeHtml(tb.owner)}</small><strong>Willy Jr. Carnasa Gailo</strong></div>
-      <div class="bp-tb-cell"><small>${escapeHtml(tb.sheet)}</small><strong>${escapeHtml(sheet.code)}</strong></div>
-      <div class="bp-tb-cell"><small>${escapeHtml(tb.scale)}</small><strong>${escapeHtml(sheet.scale)}</strong></div>
-      <div class="bp-tb-cell"><small>${escapeHtml(tb.area)}</small><strong>${escapeHtml(formatAreaSingle(BASE_AREA_SQM))}</strong></div>
-      <div class="bp-tb-cell"><small>${escapeHtml(tb.revision)}</small><strong>REV 02</strong></div>
-      <div class="bp-tb-cell"><small>${escapeHtml(tb.status)}</small><strong>${escapeHtml(tb.statusVal)}</strong></div>
+      <div class="bp-tb-cell full"><small>Project</small><strong>MDH-01 · MY DREAM HOUSE</strong></div>
+      <div class="bp-tb-cell"><small>Owner</small><strong>Willy Jr. Carnasa Gailo</strong></div>
+      <div class="bp-tb-cell"><small>Sheet</small><strong>${escapeHtml(sheet.code)}</strong></div>
+      <div class="bp-tb-cell"><small>Scale</small><strong>${escapeHtml(sheet.scale)}</strong></div>
+      <div class="bp-tb-cell"><small>Floor Area</small><strong>${escapeHtml(formatAreaSingle(BASE_AREA_SQM))}</strong></div>
+      <div class="bp-tb-cell"><small>Revision</small><strong>REV 02</strong></div>
+      <div class="bp-tb-cell"><small>Status</small><strong>Concept / Planning</strong></div>
     </div>
-    <div class="bp-tb-note">${escapeHtml(sheet.note[state.lang])} — ${escapeHtml(tb.disclaimer)}</div>`;
+    <div class="bp-tb-note">${escapeHtml(sheet.note)} — Concept planning reference only. Verify soil, wind, and seismic requirements with a licensed Architect &amp; Structural Engineer before building.</div>`;
 }
 
 function initZoomAndPan() {
@@ -436,10 +396,10 @@ function renderBuildPhases() {
       <article class="bp-phase-card${isComplete ? " is-complete" : ""}">
         <div class="bp-phase-top">
           <span class="bp-phase-num">PHASE ${phase.num} · ${phaseDone}/${phase.tasks.length}</span>
-          <span class="bp-phase-meta">${escapeHtml(phase.duration[state.lang])}<br>${escapeHtml(phase.crew[state.lang])}</span>
+          <span class="bp-phase-meta">${escapeHtml(phase.duration)}<br>${escapeHtml(phase.crew)}</span>
         </div>
-        <h3>${escapeHtml(phase.title[state.lang])}</h3>
-        <p>${escapeHtml(phase.summary[state.lang])}</p>
+        <h3>${escapeHtml(phase.title)}</h3>
+        <p>${escapeHtml(phase.summary)}</p>
         <ul class="bp-phase-tasks">
           ${phase.tasks
             .map((tk) => {
@@ -448,7 +408,7 @@ function renderBuildPhases() {
               <li>
                 <label class="${checked ? "is-done" : ""}">
                   <input type="checkbox" data-build-task="${tk.id}" ${checked ? "checked" : ""} />
-                  <span>${escapeHtml(tk[state.lang])}</span>
+                  <span>${escapeHtml(tk.label)}</span>
                 </label>
               </li>`;
             })
@@ -456,7 +416,7 @@ function renderBuildPhases() {
         </ul>
         <div class="bp-phase-gate">
           <strong>QUALITY GATE</strong>
-          ${escapeHtml(phase.gate[state.lang])}
+          ${escapeHtml(phase.gate)}
         </div>
       </article>`;
   }).join("");
@@ -476,16 +436,15 @@ function renderBuildPhases() {
 }
 
 /* =====================================================================
- * SHEET A-103 — Mga Gamit sa Bahay
+ * SHEET A-103 — Household Items
  * ===================================================================== */
 const FURN_ROOMS = ["all", ...new Set(HOUSEHOLD_ITEMS.map((i) => i.room))];
 
 function renderFurnFilters() {
   const wrap = document.getElementById("bp-furn-filters");
   if (!wrap) return;
-  const allLbl = UI_COPY[state.lang].controls.allLabel;
   wrap.innerHTML = FURN_ROOMS.map(
-    (r) => `<button type="button" class="${r === furnRoomFilter ? "is-active" : ""}" data-furn-room="${escapeHtml(r)}">${escapeHtml(r === "all" ? allLbl : r)}</button>`
+    (r) => `<button type="button" class="${r === furnRoomFilter ? "is-active" : ""}" data-furn-room="${escapeHtml(r)}">${escapeHtml(r === "all" ? "All" : r)}</button>`
   ).join("");
   wrap.querySelectorAll("[data-furn-room]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -499,7 +458,6 @@ function renderFurnFilters() {
 function renderFurniture() {
   const grid = document.getElementById("bp-furn-grid");
   if (!grid) return;
-  const ctrl = UI_COPY[state.lang].controls;
   const q = furnSearch.trim().toLowerCase();
 
   const doneCount = HOUSEHOLD_ITEMS.filter((i) => state.furnDone[i.id]).length;
@@ -511,32 +469,32 @@ function renderFurniture() {
   const list = HOUSEHOLD_ITEMS.filter((item) => {
     if (furnRoomFilter !== "all" && item.room !== furnRoomFilter) return false;
     if (!q) return true;
-    return [item.name.tl, item.name.en, item.room, item.finish, item.placement[state.lang]]
+    return [item.name, item.room, item.finish, item.placement]
       .join(" ")
       .toLowerCase()
       .includes(q);
   });
 
   if (!list.length) {
-    grid.innerHTML = `<div class="bp-empty-state">Walang tumugmang gamit sa filter na ito.</div>`;
+    grid.innerHTML = `<div class="bp-empty-state">No matching household items found for this filter.</div>`;
     return;
   }
 
   grid.innerHTML = list
     .map((item) => {
       const checked = Boolean(state.furnDone[item.id]);
-      const pLabel = item.priority === "essential" ? ctrl.essential : ctrl.upgrade;
+      const pLabel = item.priority === "essential" ? "Essential" : "Upgrade";
       return `
       <article class="bp-item-card${checked ? " is-done" : ""}">
         <div class="bp-item-top">
           <label class="bp-item-check">
             <input type="checkbox" data-furn-check="${item.id}" ${checked ? "checked" : ""} />
-            <h3>${escapeHtml(item.name[state.lang])}</h3>
+            <h3>${escapeHtml(item.name)}</h3>
           </label>
-          <span class="bp-badge ${item.priority}">${escapeHtml(pLabel)}</span>
+          <span class="bp-badge ${item.priority}">${pLabel}</span>
         </div>
         <div class="bp-item-sub">${escapeHtml(item.room)} · ${escapeHtml(item.qty)} · ${escapeHtml(item.dims)}</div>
-        <p class="bp-item-detail"><strong>${state.lang === "tl" ? "Pwesto:" : "Placement:"}</strong> ${escapeHtml(item.placement[state.lang])}</p>
+        <p class="bp-item-detail"><strong>Placement:</strong> ${escapeHtml(item.placement)}</p>
         <p class="bp-item-detail"><strong>Finish:</strong> ${escapeHtml(item.finish)}</p>
       </article>`;
     })
@@ -552,16 +510,15 @@ function renderFurniture() {
 }
 
 /* =====================================================================
- * SHEET A-104 — Mga Gamit sa Pagtayo (Construction Tools & PPE)
+ * SHEET A-104 — Construction Tools & Safety PPE
  * ===================================================================== */
 const TOOL_STAGES = ["all", ...new Set(CONSTRUCTION_TOOLS.map((t) => t.stage))];
 
 function renderToolFilters() {
   const wrap = document.getElementById("bp-tools-filters");
   if (!wrap) return;
-  const allLbl = UI_COPY[state.lang].controls.allLabel;
   wrap.innerHTML = TOOL_STAGES.map(
-    (s) => `<button type="button" class="${s === toolStageFilter ? "is-active" : ""}" data-tool-stage="${escapeHtml(s)}">${escapeHtml(s === "all" ? allLbl : s)}</button>`
+    (s) => `<button type="button" class="${s === toolStageFilter ? "is-active" : ""}" data-tool-stage="${escapeHtml(s)}">${escapeHtml(s === "all" ? "All" : s)}</button>`
   ).join("");
   wrap.querySelectorAll("[data-tool-stage]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -575,34 +532,33 @@ function renderToolFilters() {
 function renderTools() {
   const grid = document.getElementById("bp-tools-grid");
   if (!grid) return;
-  const ctrl = UI_COPY[state.lang].controls;
   const q = toolSearch.trim().toLowerCase();
 
   const list = CONSTRUCTION_TOOLS.filter((tool) => {
     if (toolStageFilter !== "all" && tool.stage !== toolStageFilter) return false;
     if (!q) return true;
-    return [tool.name.tl, tool.name.en, tool.local, tool.stage, tool.use[state.lang]]
+    return [tool.name, tool.kind, tool.stage, tool.use]
       .join(" ")
       .toLowerCase()
       .includes(q);
   });
 
   if (!list.length) {
-    grid.innerHTML = `<div class="bp-empty-state">Walang tumugmang tool sa filter na ito.</div>`;
+    grid.innerHTML = `<div class="bp-empty-state">No matching tools found for this filter.</div>`;
     return;
   }
 
   grid.innerHTML = list
     .map((tool) => {
-      const mLabel = tool.mode === "buy" ? ctrl.buyBadge : tool.mode === "rent" ? ctrl.rentBadge : ctrl.bothBadge;
+      const mLabel = tool.mode === "buy" ? "Buy" : tool.mode === "rent" ? "Rent" : "Buy / Rent";
       return `
       <article class="bp-item-card">
         <div class="bp-item-top">
-          <h3>${escapeHtml(tool.name[state.lang])}</h3>
-          <span class="bp-badge ${tool.mode}">${escapeHtml(mLabel)}</span>
+          <h3>${escapeHtml(tool.name)}</h3>
+          <span class="bp-badge ${tool.mode}">${mLabel}</span>
         </div>
-        <div class="bp-item-sub">${escapeHtml(tool.stage)} · ${escapeHtml(tool.local)} · ${escapeHtml(tool.phase)}</div>
-        <p class="bp-item-detail">${escapeHtml(tool.use[state.lang])}</p>
+        <div class="bp-item-sub">${escapeHtml(tool.stage)} · ${escapeHtml(tool.kind)} · ${escapeHtml(tool.phase)}</div>
+        <p class="bp-item-detail">${escapeHtml(tool.use)}</p>
       </article>`;
     })
     .join("");
@@ -614,10 +570,9 @@ function renderTools() {
 function renderMaterialFilters() {
   const wrap = document.getElementById("bp-mat-filters");
   if (!wrap) return;
-  const allLbl = UI_COPY[state.lang].controls.allLabel;
   wrap.innerHTML = [
-    { id: "all", label: allLbl },
-    ...MATERIAL_CATEGORIES.map((c) => ({ id: c.id, label: c.label[state.lang] })),
+    { id: "all", label: "All" },
+    ...MATERIAL_CATEGORIES,
   ]
     .map(
       (c) => `<button type="button" class="${c.id === matCatFilter ? "is-active" : ""}" data-mat-cat="${c.id}">${escapeHtml(c.label)}</button>`
@@ -651,14 +606,14 @@ function renderMaterialsTable() {
   const list = MATERIALS_BOM.filter((m) => {
     if (matCatFilter !== "all" && m.cat !== matCatFilter) return false;
     if (!q) return true;
-    return [m.name.tl, m.name.en, m.grades[state.grade], m.note[state.lang], m.cat]
+    return [m.name, m.grades[state.grade], m.note, m.cat]
       .join(" ")
       .toLowerCase()
       .includes(q);
   });
 
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="bp-empty-state">Walang tumugmang material sa filter na ito.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="bp-empty-state">No matching materials found for this filter.</td></tr>`;
     return;
   }
 
@@ -668,11 +623,11 @@ function renderMaterialsTable() {
       const qty = scaleQty(m, state.areaSqm);
       return `
       <tr class="${checked ? "is-done" : ""}">
-        <td><input type="checkbox" data-mat-check="${m.id}" ${checked ? "checked" : ""} aria-label="Mark ${escapeHtml(m.name[state.lang])} ready" /></td>
-        <td><strong>${escapeHtml(m.name[state.lang])}</strong></td>
+        <td><input type="checkbox" data-mat-check="${m.id}" ${checked ? "checked" : ""} aria-label="Mark ${escapeHtml(m.name)} ready" /></td>
+        <td><strong>${escapeHtml(m.name)}</strong></td>
         <td class="bp-qty-cell">${qty.toLocaleString("en-US")} ${escapeHtml(m.unit)}</td>
         <td class="bp-spec-cell">${escapeHtml(m.grades[state.grade])}</td>
-        <td>${escapeHtml(m.note[state.lang])}</td>
+        <td>${escapeHtml(m.note)}</td>
       </tr>`;
     })
     .join("");
@@ -694,7 +649,7 @@ function renderConcreteMixes() {
     <div class="bp-mix-card">
       <small>${escapeHtml(mx.grade)} · ${escapeHtml(mx.psi)}</small>
       <strong>${escapeHtml(mx.ratio)}</strong>
-      <span>${escapeHtml(mx.use[state.lang])}</span>
+      <span>${escapeHtml(mx.use)}</span>
     </div>`
   ).join("");
 }
@@ -709,8 +664,8 @@ function renderDesignSheet() {
       (r) => `
       <article class="bp-rule-card">
         <span class="bp-rule-metric">${escapeHtml(r.metric)}</span>
-        <h3>${escapeHtml(r.title[state.lang])}</h3>
-        <p>${escapeHtml(r.desc[state.lang])}</p>
+        <h3>${escapeHtml(r.title)}</h3>
+        <p>${escapeHtml(r.desc)}</p>
       </article>`
     ).join("");
   }
@@ -722,7 +677,7 @@ function renderDesignSheet() {
       <article class="bp-pal-card">
         <div class="bp-pal-head">
           <span class="bp-pal-share">${escapeHtml(p.share)}</span>
-          <strong>${escapeHtml(p.role[state.lang])}</strong>
+          <strong>${escapeHtml(p.role)}</strong>
         </div>
         <div class="bp-pal-swatches">
           ${p.items
@@ -735,19 +690,19 @@ function renderDesignSheet() {
             )
             .join("")}
         </div>
-        <p>${escapeHtml(p.note[state.lang])}</p>
+        <p>${escapeHtml(p.note)}</p>
       </article>`
     ).join("");
   }
 
   const trop = document.getElementById("bp-tropical-grid");
   if (trop) {
-    trop.innerHTML = TROPICAL_PH_TIPS.map(
+    trop.innerHTML = TROPICAL_TIPS.map(
       (tip) => `
       <article class="bp-trop-card">
         <span class="bp-trop-icon" aria-hidden="true">${tip.icon}</span>
-        <h3>${escapeHtml(tip.title[state.lang])}</h3>
-        <p>${escapeHtml(tip.tip[state.lang])}</p>
+        <h3>${escapeHtml(tip.title)}</h3>
+        <p>${escapeHtml(tip.tip)}</p>
       </article>`
     ).join("");
   }
@@ -816,12 +771,12 @@ function exportCsv() {
       [
         state.matDone[m.id] ? "READY" : "PENDING",
         esc(m.cat),
-        esc(m.name[state.lang]),
+        esc(m.name),
         scaleQty(m, state.areaSqm),
         esc(m.unit),
         esc(m.grades[state.grade]),
         state.areaSqm,
-        esc(m.note[state.lang]),
+        esc(m.note),
       ].join(",")
     ),
   ];
@@ -832,37 +787,37 @@ function exportCsv() {
 function exportMarkdown() {
   const lines = [
     "# MDH-01 Dream House — Complete Architecture Blueprint Brief",
-    `Owner: Willy Jr. Carnasa Gailo`,
-    `Target Area: ${formatAreaPair(state.areaSqm)} | Grade: ${UI_COPY[state.lang].controls.grades[state.grade]}`,
+    "Owner: Willy Jr. Carnasa Gailo",
+    `Target Area: ${formatAreaPair(state.areaSqm)} | Grade: ${GRADE_LABELS[state.grade]}`,
     `Generated: ${new Date().toISOString().slice(0, 10)}`,
     "",
     "> Concept planning reference only. Have licensed Architect, Structural, Electrical & Sanitary Engineers verify all plans before construction.",
     "",
     "## 1. Build Checklist (8 Phases)",
     ...BUILD_PHASES.flatMap((p) => [
-      `### Phase ${p.num}: ${p.title[state.lang]} (${p.duration[state.lang]})`,
-      ...p.tasks.map((tk) => `- [${state.buildDone[tk.id] ? "x" : " "}] ${tk[state.lang]}`),
+      `### Phase ${p.num}: ${p.title} (${p.duration})`,
+      ...p.tasks.map((tk) => `- [${state.buildDone[tk.id] ? "x" : " "}] ${tk.label}`),
       "",
     ]),
     "## 2. Materials Bill of Quantities (Estimate)",
     ...MATERIALS_BOM.map(
-      (m) => `- [${state.matDone[m.id] ? "x" : " "}] ${m.name[state.lang]} — **${scaleQty(m, state.areaSqm)} ${m.unit}** (${m.grades[state.grade]})`
+      (m) => `- [${state.matDone[m.id] ? "x" : " "}] ${m.name} — **${scaleQty(m, state.areaSqm)} ${m.unit}** (${m.grades[state.grade]})`
     ),
     "",
     "## 3. Household Items (Furniture, Fixtures & Appliances)",
     ...HOUSEHOLD_ITEMS.map(
-      (i) => `- [${state.furnDone[i.id] ? "x" : " "}] [${i.room}] ${i.name[state.lang]} (${i.dims}) — ${i.finish}`
+      (i) => `- [${state.furnDone[i.id] ? "x" : " "}] [${i.room}] ${i.name} (${i.dims}) — ${i.finish}`
     ),
     "",
     "## 4. Concrete & Mortar Mix Ratios",
-    ...CONCRETE_MIXES.map((mx) => `- **${mx.grade}** (${mx.ratio}, ${mx.psi}): ${mx.use[state.lang]}`),
+    ...CONCRETE_MIXES.map((mx) => `- **${mx.grade}** (${mx.ratio}, ${mx.psi}): ${mx.use}`),
   ];
   downloadFile(lines.join("\n"), `dream-house-blueprint-${state.areaSqm}sqm.md`, "text/markdown;charset=utf-8");
   showToast(`Downloaded dream-house-blueprint-${state.areaSqm}sqm.md`);
 }
 
 function renderAll() {
-  applyTranslations();
+  syncControls();
   renderSubsheetTabs();
   renderLayerToggles();
   renderBlueprintCanvas();
@@ -899,14 +854,6 @@ function initScrollSpy() {
   );
   sections.forEach((s) => io.observe(s));
 }
-
-document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    state.lang = btn.dataset.langToggle;
-    saveState();
-    renderAll();
-  });
-});
 
 document.querySelectorAll("[data-unit-toggle]").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -945,7 +892,7 @@ document.querySelectorAll("[data-grade]").forEach((btn) => {
   btn.addEventListener("click", () => {
     state.grade = btn.dataset.grade;
     saveState();
-    applyTranslations();
+    syncControls();
     renderMaterialsTable();
   });
 });
@@ -962,7 +909,7 @@ document.querySelectorAll("[data-reset-checks]").forEach((btn) => {
     renderBuildPhases();
     renderFurniture();
     renderMaterialsTable();
-    showToast(state.lang === "tl" ? "Na-reset na ang lahat ng checklists" : "All checklists reset");
+    showToast("All checklists reset");
   });
 });
 

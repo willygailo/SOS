@@ -226,7 +226,7 @@ function svgL01(useImp) {
       <g class="bp-layer-airflow">
         <path d="M84 360 Q145 340 205 320" fill="none" stroke="#6BD49D" stroke-width="2" marker-end="url(#l01-arrow)"/>
         <path d="M775 280 Q825 268 860 250" fill="none" stroke="#6BD49D" stroke-width="2" marker-end="url(#l01-arrow)"/>
-        <text x="64" y="382" class="bp-micro" fill="#6BD49D">HABAGAT / LAKE BREEZE</text>
+        <text x="64" y="382" class="bp-micro" fill="#6BD49D">PREVAILING / LAKE BREEZE</text>
         <path d="M820 120 Q850 185 832 248" fill="none" stroke="#E8B268" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#l01-arrow-warm)"/>
         <text x="772" y="106" class="bp-micro" fill="#E8B268">SUN PATH (E → W)</text>
       </g>
