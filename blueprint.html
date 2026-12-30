@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="tl" data-unit="sqm">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dream House Architecture Blueprint — Paano Itayo, Ayusin &amp; Lagyan ng Design</title>
+    <meta
+      name="description"
+      content="Interactive cyanotype architecture blueprint for the MDH-01 Dream House: floor plans, section, elevation, step-by-step construction guide, household items, construction tools, dynamic materials BOM, and interior design studio."
+    />
+    <meta name="theme-color" content="#0A2240" />
+    <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg" />
+    <link rel="preload" as="font" href="assets/fonts/fraunces-latin.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="assets/fonts/inter-latin.woff2" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="css/tokens.css?v=7" />
+    <link rel="stylesheet" href="css/base.css?v=7" />
+    <link rel="stylesheet" href="css/blueprint.css?v=1" />
+  </head>
+  <body class="bp-body">
+    <a class="skip-link" href="#sheet-a101">Skip to blueprint sheet</a>
+
+    <!-- Fixed Blueprint Drafting Bar -->
+    <header class="bp-header">
+      <div class="bp-container bp-header-inner">
+        <div class="bp-header-left">
+          <a class="bp-back-link" href="index.html" data-i18n="backHome">← Bumalik sa Home</a>
+          <div class="bp-brand">
+            <span class="bp-brand-mark" aria-hidden="true">A1</span>
+            <div class="bp-brand-text">
+              <strong data-i18n="brandTitle">Dream House Blueprint</strong>
+              <small data-i18n="brandSub">MDH-01 · Complete Architectural Set</small>
+            </div>
+          </div>
+        </div>
+
+        <nav id="bp-sheet-nav" class="bp-sheet-nav" aria-label="Blueprint sheets">
+          <a href="#sheet-a101" class="is-active"><span>A-101</span> Plans</a>
+          <a href="#sheet-a102"><span>A-102</span> Build</a>
+          <a href="#sheet-a103"><span>A-103</span> Gamit</a>
+          <a href="#sheet-a104"><span>A-104</span> Tools</a>
+          <a href="#sheet-a105"><span>A-105</span> Materials</a>
+          <a href="#sheet-a106"><span>A-106</span> Design</a>
+        </nav>
+
+        <div class="bp-header-controls">
+          <div class="bp-seg" role="group" aria-label="Language">
+            <button type="button" class="is-active" data-lang-toggle="tl" aria-pressed="true">TL</button>
+            <button type="button" data-lang-toggle="en" aria-pressed="false">EN</button>
+          </div>
+          <div class="bp-seg" role="group" aria-label="Measurement unit">
+            <button type="button" class="is-active" data-unit-toggle="sqm" aria-pressed="true">m²</button>
+            <button type="button" data-unit-toggle="sqft" aria-pressed="false">ft²</button>
+          </div>
+          <button type="button" class="bp-print-btn" data-print-btn title="Print or Save as PDF">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V2h12v7"></path>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span data-i18n="printBtn">Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bp-main">
+      <!-- Drafting Sheet Cover / Hero -->
+      <section class="bp-hero" aria-label="Blueprint overview">
+        <div class="bp-container bp-hero-grid">
+          <div class="bp-hero-copy">
+            <span class="bp-eyebrow" data-i18n="heroEyebrow">Architecture Blueprint ng Dream House · MDH-01</span>
+            <h1 data-i18n="heroTitle">Kumpletong blueprint kung paano itayo, ayusin, at lagyan ng design.</h1>
+            <p data-i18n="heroLead">
+              Detalyadong plano ng 172 m² (1,850 sq ft) na Dream House — kasama ang floor plans, cross-section, step-by-step na pagtatayo, mga gamit sa bahay, tools sa pagtayo, materials estimator, at interior design guide.
+            </p>
+            <div class="bp-hero-actions">
+              <a class="bp-btn-primary" href="#sheet-a101" data-i18n="heroCtaPlan">Buksan ang Sheet A-101 ↓</a>
+              <a class="bp-btn-ghost" href="#sheet-a105" data-i18n="heroCtaBom">Materials Estimator</a>
+            </div>
+          </div>
+
+          <div class="bp-hero-meta-sheet">
+            <div class="bp-crosshair tl" aria-hidden="true">+</div>
+            <div class="bp-crosshair tr" aria-hidden="true">+</div>
+            <div class="bp-crosshair bl" aria-hidden="true">+</div>
+            <div class="bp-crosshair br" aria-hidden="true">+</div>
+            <div class="bp-meta-head">
+              <span>DRAWING SET INDEX</span>
+              <strong>MDH-01 · REV 02</strong>
+            </div>
+            <div class="bp-stat-grid">
+              <div class="bp-stat">
+                <strong id="bp-hero-area">172 m²</strong>
+                <span data-i18n="statArea">Planned Living Area</span>
+              </div>
+              <div class="bp-stat">
+                <strong>06</strong>
+                <span data-i18n="statSheets">Drafting Sheets</span>
+              </div>
+              <div class="bp-stat">
+                <strong>08</strong>
+                <span data-i18n="statPhases">Build Phases</span>
+              </div>
+              <div class="bp-stat">
+                <strong id="bp-hero-footprint">14.5m × 9.2m</strong>
+                <span data-i18n="statFootprint">Ridge Footprint</span>
+              </div>
+            </div>
+            <div class="bp-hero-preview">
+              <img src="assets/images/scenes/01-exterior.webp" alt="MDH-01 Dream House exterior architectural render" />
+              <span class="bp-preview-stamp">REF RENDER · WEST ELEVATION</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHEET A-101: Interactive Architectural Floor Plans, Section & Elevation -->
+      <section id="sheet-a101" class="bp-sheet" aria-label="Sheet A-101 Interactive Blueprints">
+        <div class="bp-container">
+          <div class="bp-sheet-head">
+            <div>
+              <span class="bp-sheet-code" data-section-code="a101">Sheet A-101</span>
+              <h2 data-section-title="a101">Architectural Floor Plans, Section &amp; Elevation</h2>
+              <p data-section-lead="a101">Interactive blueprint drawing na may toggleable layers para sa kuryente, tubig, structure, hangin, sukat, at gamit sa bahay.</p>
+            </div>
+            <span class="bp-hint-badge" data-i18n="sheetBarHint">Pindutin ang room o structure sa blueprint para makita ang sukat, gamit, at design tips.</span>
+          </div>
+
+          <!-- Sub-sheet selector tabs -->
+          <div class="bp-toolbar">
+            <div id="bp-subsheet-tabs" class="bp-tab-row" role="tablist" aria-label="Blueprint drawing views"></div>
+            <div class="bp-zoom-controls" role="group" aria-label="Blueprint zoom controls">
+              <button type="button" id="bp-zoom-out" aria-label="Zoom out">−</button>
+              <span id="bp-zoom-label">100%</span>
+              <button type="button" id="bp-zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="bp-zoom-reset">Fit</button>
+            </div>
+          </div>
+
+          <!-- Layer toggle strip -->
+          <div class="bp-layer-strip">
+            <span class="bp-layer-strip-label" data-i18n="layersLabel">Layers</span>
+            <div id="bp-layer-toggles" class="bp-layer-pills" role="group" aria-label="Toggle blueprint layers"></div>
+          </div>
+
+          <!-- Drafting Board + Inspector & Title Block -->
+          <div class="bp-workbench">
+            <div id="bp-viewport" class="bp-viewport" aria-label="Interactive SVG blueprint — click zones or drag to pan when zoomed">
+              <div class="bp-crosshair tl" aria-hidden="true">+</div>
+              <div class="bp-crosshair tr" aria-hidden="true">+</div>
+              <div class="bp-crosshair bl" aria-hidden="true">+</div>
+              <div class="bp-crosshair br" aria-hidden="true">+</div>
+              <div id="bp-canvas-stage" class="bp-canvas-stage"></div>
+            </div>
+
+            <aside class="bp-side-panel">
+              <div id="bp-inspector" class="bp-inspector" aria-live="polite"></div>
+
+              <div id="bp-title-block" class="bp-title-block" aria-label="Architectural drawing title block"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHEET A-102: Paano Itayo — 8-Phase Step-by-Step Construction Guide -->
+      <section id="sheet-a102" class="bp-sheet" aria-label="Sheet A-102 Construction Guide">
+        <div class="bp-container">
+          <div class="bp-sheet-head">
+            <div>
+              <span class="bp-sheet-code" data-section-code="a102">Sheet A-102</span>
+              <h2 data-section-title="a102">Paano Itayo — Step-by-Step Construction Guide</h2>
+              <p data-section-lead="a102">Walong (8) yugto mula sa survey at hukay hanggang finishing, testing, at turnover. I-check ang bawat task — naka-save sa browser mo.</p>
+            </div>
+            <div class="bp-progress-box">
+              <div class="bp-progress-top">
+                <span data-i18n="buildProgressLabel">Build Checklist Progress</span>
+                <strong id="bp-build-progress">0 / 0</strong>
+              </div>
+              <div class="bp-progress-track"><span id="bp-build-progress-fill"></span></div>
+            </div>
+          </div>
+
+          <div id="bp-phases-grid" class="bp-phases-grid"></div>
+        </div>
+      </section>
+
+      <!-- SHEET A-103: Mga Gamit sa Bahay — Furniture, Fixtures & Appliances -->
+      <section id="sheet-a103" class="bp-sheet" aria-label="Sheet A-103 Household Items">
+        <div class="bp-container">
+          <div class="bp-sheet-head">
+            <div>
+              <span class="bp-sheet-code" data-section-code="a103">Sheet A-103</span>
+              <h2 data-section-title="a103">Mga Gamit sa Bahay — Furniture, Fixtures &amp; Appliances</h2>
+              <p data-section-lead="a103">Kumpletong listahan ng kagamitan bawat kwarto, standard dimensions, placement clearance, at recommended finish para bumagay sa house design.</p>
+            </div>
+            <div class="bp-progress-box">
+              <div class="bp-progress-top">
+                <span data-i18n="furnitureProgressLabel">Gamit sa Bahay Acquired</span>
+                <strong id="bp-furn-progress">0 / 0</strong>
+              </div>
+              <div class="bp-progress-track"><span id="bp-furn-progress-fill"></span></div>
+            </div>
+          </div>
+
+          <div class="bp-filter-bar">
+            <input id="bp-furn-search" class="bp-search" type="search" placeholder="Maghanap ng gamit (hal. sofa, ref, kama)..." autocomplete="off" />
+            <div id="bp-furn-filters" class="bp-tab-row" role="group" aria-label="Filter furniture by room"></div>
+          </div>
+
+          <div id="bp-furn-grid" class="bp-cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- SHEET A-104: Mga Gamit sa Pagtayo — Construction Tools, Equipment & Safety PPE -->
+      <section id="sheet-a104" class="bp-sheet" aria-label="Sheet A-104 Construction Tools">
+        <div class="bp-container">
+          <div class="bp-sheet-head">
+            <div>
+              <span class="bp-sheet-code" data-section-code="a104">Sheet A-104</span>
+              <h2 data-section-title="a104">Mga Gamit sa Pagtayo — Construction Tools, Equipment &amp; PPE</h2>
+              <p data-section-lead="a104">Mga kagamitan at makinang gagamitin ng carpenter, mason, welder, electrician, at tubero — kasama kung mas sulit bilhin o rentahan.</p>
+            </div>
+          </div>
+
+          <div class="bp-filter-bar">
+            <input id="bp-tools-search" class="bp-search" type="search" placeholder="Maghanap ng tool (hal. nivel, grinder, PPE)..." autocomplete="off" />
+            <div id="bp-tools-filters" class="bp-tab-row" role="group" aria-label="Filter tools by work stage"></div>
+          </div>
+
+          <div id="bp-tools-grid" class="bp-cards-grid bp-tools-grid"></div>
+        </div>
+      </section>
+
+      <!-- SHEET A-105: Materials ng Bahay & Dynamic Bill of Materials Estimator -->
+      <section id="sheet-a105" class="bp-sheet" aria-label="Sheet A-105 Materials and Bill of Materials">
+        <div class="bp-container">
+          <div class="bp-sheet-head">
+            <div>
+              <span class="bp-sheet-code" data-section-code="a105">Sheet A-105</span>
+              <h2 data-section-title="a105">Materials ng Bahay &amp; Dynamic BOM Estimator</h2>
+              <p data-section-lead="a105">I-adjust ang floor area slider at material grade para makita ang tinatayang dami ng semento, bakal, CHB, kahoy, salamin, solar, at finishes.</p>
+            </div>
+            <div class="bp-progress-box">
+              <div class="bp-progress-top">
+                <span data-i18n="materialsProgressLabel">Materials Ready</span>
+                <strong id="bp-mat-progress">0 / 0</strong>
+              </div>
+              <div class="bp-progress-track"><span id="bp-mat-progress-fill"></span></div>
+            </div>
+          </div>
+
+          <!-- Estimator Controls -->
+          <div class="bp-estimator-panel">
+            <div class="bp-est-block">
+              <div class="bp-est-top">
+                <label for="bp-area-slider" data-i18n="areaSliderLabel">Target Floor Area</label>
+                <strong id="bp-area-readout">172 m² (1,851 sq ft)</strong>
+              </div>
+              <input id="bp-area-slider" class="bp-range" type="range" min="100" max="260" step="2" value="172" />
+              <div class="bp-est-scale"><span>100 m²</span><span>MDH-01: 172 m²</span><span>260 m²</span></div>
+            </div>
+
+            <div class="bp-est-block">
+              <span class="bp-est-label" data-i18n="gradeLabel">Material Grade</span>
+              <div id="bp-grade-group" class="bp-grade-pills" role="group" aria-label="Select material specification grade">
+                <button type="button" data-grade="standard" aria-pressed="false">Standard Practical</button>
+                <button type="button" data-grade="mid" aria-pressed="false">Mid-Grade Balance</button>
+                <button type="button" class="is-active" data-grade="signature" aria-pressed="true">Dream House Signature</button>
+              </div>
+            </div>
+
+            <div class="bp-est-actions">
+              <button type="button" class="bp-btn-primary" data-export-csv data-i18n="exportCsv">Export BOM (.csv) ↓</button>
+              <button type="button" class="bp-btn-ghost" data-export-md data-i18n="exportMd">Export Full Blueprint (.md) ↓</button>
+            </div>
+          </div>
+
+          <!-- Filter + Search -->
+          <div class="bp-filter-bar">
+            <input id="bp-mat-search" class="bp-search" type="search" placeholder="Maghanap ng material (hal. semento, rebar, cedar)..." autocomplete="off" />
+            <div id="bp-mat-filters" class="bp-tab-row" role="group" aria-label="Filter materials by category"></div>
+          </div>
+
+          <!-- BOM Table -->
+          <div class="bp-table-wrap">
+            <table class="bp-table">
+              <thead>
+                <tr>
+                  <th style="width:44px;">✓</th>
+                  <th>Material / Item</th>
+                  <th>Est. Qty</th>
+                  <th>Selected Spec</th>
+                  <th>Where Used</th>
+                </tr>
+              </thead>
+              <tbody id="bp-bom-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Concrete & Mortar Mix Ratio Quick Guide -->
+          <div class="bp-mix-panel">
+            <div class="bp-mix-head">
+              <h3 data-i18n="mixTitle">Concrete &amp; Mortar Mix Ratio Quick Guide</h3>
+              <p data-i18n="mixNote">Standard volume batching (semento : buhangin : graba) — laging i-verify sa structural engineer ang target psi/MPa.</p>
+            </div>
+            <div id="bp-mix-grid" class="bp-mix-grid"></div>
+          </div>
+
+          <div class="bp-disclaimer-box">
+            <strong aria-hidden="true">⚠</strong>
+            <p data-i18n="disclaimerBanner">
+              Mahalagang Paalala: Ang mga sukat, dami ng materials, at steel specs dito ay conceptual architectural estimates lamang para sa MDH-01 Dream House. Bago aktwal na konstruksyon, kailangan ng signed &amp; sealed plans mula sa lisensyadong Architect, Structural Engineer, Professional Electrical Engineer, at Master Plumber (NSCP / National Building Code compliance).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHEET A-106: Paano Ayusin at Lagyan ng Design — Layout, Ergonomics & Styling -->
+      <section id="sheet-a106" class="bp-sheet" aria-label="Sheet A-106 Layout and Interior Design Guide">
+        <div class="bp-container">
+          <div class="bp-sheet-head">
+            <div>
+              <span class="bp-sheet-code" data-section-code="a106">Sheet A-106</span>
+              <h2 data-section-title="a106">Paano Ayusin at Lagyan ng Design — Layout &amp; Styling</h2>
+              <p data-section-lead="a106">Ergonomics, clearance distances, 60-30-10 color palette, live 3-layer lighting mood simulator, at tropical climate design tips para sa Pilipinas.</p>
+            </div>
+          </div>
+
+          <!-- Ergonomic Arrangement & Clearance Rules -->
+          <div id="bp-rules-grid" class="bp-rules-grid"></div>
+
+          <!-- 60-30-10 Material & Color Palette Pairing -->
+          <div class="bp-palette-block">
+            <h3>60 · 30 · 10 Architectural Material &amp; Color Rule</h3>
+            <div id="bp-palette-grid" class="bp-palette-grid"></div>
+          </div>
+
+          <!-- Interactive 3-Layer Lighting Mood Simulator -->
+          <div class="bp-lighting-lab">
+            <div class="bp-lighting-stage">
+              <img id="bp-light-img" src="assets/images/scenes/03-living.webp" alt="Dream House Great Room lighting preview" loading="lazy" />
+              <div id="bp-light-overlay" class="bp-light-overlay" aria-hidden="true"></div>
+              <div class="bp-light-hud">
+                <span id="bp-kelvin-label">2700K · Warm Evening</span>
+                <div class="bp-scene-switch" role="group" aria-label="Preview room">
+                  <button type="button" class="is-active" data-light-scene="assets/images/scenes/03-living.webp">Living</button>
+                  <button type="button" data-light-scene="assets/images/scenes/04-kitchen.webp">Kitchen</button>
+                  <button type="button" data-light-scene="assets/images/scenes/05-bedroom.webp">Suite</button>
+                </div>
+              </div>
+            </div>
+            <div class="bp-lighting-controls">
+              <h3 data-i18n="lightingTitle">Interactive 3-Layer Lighting Mood Simulator</h3>
+              <p data-i18n="lightingLead">Subukan ang timpla ng Ambient, Task, at Accent lights at ang Kelvin color temperature bago bumili ng ilaw.</p>
+              <div class="bp-light-presets" role="group" aria-label="Color temperature presets">
+                <button type="button" class="is-active" data-light-kelvin="2700">2700K Warm</button>
+                <button type="button" data-light-kelvin="3000">3000K Cozy</button>
+                <button type="button" data-light-kelvin="4000">4000K Studio</button>
+                <button type="button" data-light-kelvin="5000">5000K Daylight</button>
+              </div>
+              <div class="bp-light-sliders">
+                <label><span>Ambient (Ceiling / Cove)</span><strong id="bp-val-ambient">72%</strong>
+                  <input id="bp-light-ambient" class="bp-range" type="range" min="0" max="100" value="72" />
+                </label>
+                <label><span>Task (Island / Desk)</span><strong id="bp-val-task">65%</strong>
+                  <input id="bp-light-task" class="bp-range" type="range" min="0" max="100" value="65" />
+                </label>
+                <label><span>Accent (Hearth / Pendants)</span><strong id="bp-val-accent">85%</strong>
+                  <input id="bp-light-accent" class="bp-range" type="range" min="0" max="100" value="85" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tropical & Philippine Climate Design Tips -->
+          <div id="bp-tropical-grid" class="bp-tropical-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bp-footer">
+      <div class="bp-container bp-footer-inner">
+        <div>
+          <strong>MDH-01 · Dream House Architecture Blueprint</strong>
+          <span>Pure HTML5 · CSS3 · Vanilla ES Modules — Willy Jr. Carnasa Gailo</span>
+        </div>
+        <div class="bp-footer-actions">
+          <button type="button" class="bp-btn-ghost" data-reset-checks data-i18n="resetChecks">I-reset ang Checklists</button>
+          <a class="bp-btn-primary" href="index.html" data-i18n="backHome">← Bumalik sa Home</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="bp-toast" class="bp-toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/blueprint.js?v=1"></script>
+  </body>
+</html>

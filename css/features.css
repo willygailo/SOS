@@ -31,6 +31,71 @@
   transform: scaleX(1);
 }
 
+/* Prominent Top Header Architecture Blueprint Link */
+.nav-links a.nav-blueprint-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(95, 196, 245, 0.62);
+  background: rgba(10, 34, 64, 0.72);
+  color: #d6f0ff;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.nav-links a.nav-blueprint-link::after {
+  display: none;
+}
+
+.nav-links a.nav-blueprint-link:hover {
+  background: #5fc4f5;
+  border-color: #5fc4f5;
+  color: #071930;
+  transform: translateY(-1px);
+}
+
+.blueprint-mobile-pill {
+  display: none;
+  align-items: center;
+  gap: 0.36rem;
+  min-height: 36px;
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(95, 196, 245, 0.62);
+  background: rgba(10, 34, 64, 0.82);
+  color: #d6f0ff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.blueprint-mobile-pill:hover {
+  background: #5fc4f5;
+  color: #071930;
+}
+
+.mobile-drawer a.drawer-blueprint-link {
+  color: #5fc4f5;
+}
+
+.arch-chip.arch-blueprint-cta {
+  border-color: rgba(95, 196, 245, 0.65);
+  background: rgba(10, 34, 64, 0.85);
+  color: #d6f0ff;
+  display: inline-flex;
+  align-items: center;
+}
+
+.arch-chip.arch-blueprint-cta:hover {
+  background: #5fc4f5;
+  border-color: #5fc4f5;
+  color: #071930;
+}
+
 .settings-trigger {
   width: 40px;
   height: 40px;

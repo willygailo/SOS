@@ -27,8 +27,8 @@
     <link rel="stylesheet" href="css/tokens.css?v=6" />
     <link rel="stylesheet" href="css/base.css?v=6" />
     <link rel="stylesheet" href="css/sections.css?v=6" />
-    <link rel="stylesheet" href="css/features.css?v=6" />
-    <link rel="stylesheet" href="css/responsive.css?v=6" />
+    <link rel="stylesheet" href="css/features.css?v=7" />
+    <link rel="stylesheet" href="css/responsive.css?v=7" />
 
     <script type="application/ld+json">
       {
@@ -72,6 +72,13 @@
           <span>My Dream House</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
+          <a class="nav-blueprint-link" href="blueprint.html" title="Architecture Blueprint ng Dream House">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <path d="M3 10h18M10 3v18"></path>
+            </svg>
+            <span>Architecture Blueprint</span>
+          </a>
           <a href="#vision">Vision</a>
           <a href="#architecture-3d">3D Diagram</a>
           <a href="#spaces">Chapters</a>
@@ -80,6 +87,13 @@
           <a href="#roadmap">Masterplan</a>
         </nav>
         <div style="display:flex;align-items:center;gap:0.55rem;">
+          <a class="blueprint-mobile-pill" href="blueprint.html" aria-label="Open Dream House Architecture Blueprint">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <path d="M3 10h18M10 3v18"></path>
+            </svg>
+            <span>Blueprint</span>
+          </a>
           <button
             type="button"
             class="settings-trigger"
@@ -102,6 +116,7 @@
 
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
       <button type="button" class="drawer-close" aria-label="Close menu">✕</button>
+      <a class="drawer-blueprint-link" href="blueprint.html">Architecture Blueprint</a>
       <a href="#vision">Vision</a>
       <a href="#architecture-3d">3D Diagram</a>
       <a href="#spaces">Chapters</a>
@@ -124,7 +139,8 @@
                 <h1>Built to outlast the noise.</h1>
                 <p>Charred cedar, hand-laid fieldstone, wide-plank oak, and a quiet ridge overlooking the water—the home I'm building toward.</p>
                 <div class="hero-opening-actions">
-                  <a class="btn-primary" href="#architecture-3d">Explore 3D Architecture</a>
+                  <a class="btn-primary" href="blueprint.html">Architecture Blueprint</a>
+                  <a class="btn-ghost-light" href="#architecture-3d">Explore 3D Diagram</a>
                   <a class="btn-ghost-light" href="#gallery">View Lookbook</a>
                 </div>
               </div>
@@ -197,6 +213,7 @@
                   <button type="button" class="arch-chip" data-arch-mode="assembled" aria-pressed="false">Assembled</button>
                   <button type="button" class="arch-chip" data-arch-mode="exploded" aria-pressed="false">Exploded</button>
                   <button type="button" class="arch-chip" data-arch-mode="xray" aria-pressed="false">X-Ray</button>
+                  <a class="arch-chip arch-blueprint-cta" href="blueprint.html">Full Blueprint Set ↗</a>
                 </div>
               </div>
 
@@ -422,6 +439,7 @@
           <div class="footer-col">
             <h4>Residence</h4>
             <ul>
+              <li><a href="blueprint.html">Architecture Blueprint</a></li>
               <li><a href="#vision">The Vision</a></li>
               <li><a href="#architecture-3d">3D Diagram</a></li>
               <li><a href="#spaces">Architecture</a></li>

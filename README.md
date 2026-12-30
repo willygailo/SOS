@@ -4,12 +4,12 @@ Zero-build **HTML5, CSS3, and vanilla ES Modules** architectural showcase featur
 
 ## Folder Structure
 
-- `index.html`, `404.html`, `.htaccess`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml` — semantic HTML shell, JSON-LD/OG tags, PWA manifest, and Apache headers
+- `index.html`, `blueprint.html`, `404.html`, `.htaccess`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml` — semantic HTML shell, dedicated cyanotype **Architecture Blueprint Studio** (`A-101` to `A-106`), JSON-LD/OG tags, PWA manifest, and Apache headers
 - `assets/images/scenes/` — 8 architectural renders (`01`–`08`, optimized WebP)
 - `assets/images/brand/` — favicon SVG
 - `assets/fonts/` — self-hosted variable `Fraunces` and `Inter` WOFF2 fonts
-- `css/` — `tokens.css`, `base.css`, `sections.css`, `features.css`, `responsive.css`
-- `js/` — `data.js`, `preferences.js`, `world-config.js`, `hero-flight.js`, `arch-diagram.js`, `scroll-choreography.js`, `ui-3d.js`, `gallery.js`, `wishlist.js`, `main.js`, `scrub-engine.js`
+- `css/` — `tokens.css`, `base.css`, `sections.css`, `features.css`, `responsive.css`, `blueprint.css`
+- `js/` — `data.js`, `preferences.js`, `world-config.js`, `hero-flight.js`, `arch-diagram.js`, `scroll-choreography.js`, `ui-3d.js`, `gallery.js`, `wishlist.js`, `main.js`, `scrub-engine.js`, `blueprint-data.js`, `blueprint-svgs.js`, `blueprint.js`
 - `scripts/` — local dev helpers (`serve.sh`, `export-zip.sh`, `encode-clips.sh`, `extract-seams.sh`)
 - `kestrel-house-html.zip` — packaged static deploy archive (`public_html/` ready)
 
