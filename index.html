@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="css/sections.css?v=6" />
     <link rel="stylesheet" href="css/features.css?v=7" />
     <link rel="stylesheet" href="css/responsive.css?v=7" />
+    <link rel="stylesheet" href="css/flagship.css?v=1" />
 
     <script type="application/ld+json">
       {
@@ -48,6 +49,15 @@
     </script>
   </head>
   <body>
+    <div class="site-grain" aria-hidden="true"></div>
+    <div id="intro-curtain" class="intro-curtain" aria-hidden="true">
+      <div class="intro-curtain-inner">
+        <span class="intro-code">MDH-01 · ARCHITECTURAL REVEAL</span>
+        <strong class="intro-title">My Dream House</strong>
+        <span class="intro-line"></span>
+      </div>
+    </div>
+    <div id="smart-cursor" class="smart-cursor" aria-hidden="true"></div>
     <a class="skip-link" href="#vision">Skip to vision</a>
 
     <!-- Hairline top scroll progress indicator -->
@@ -96,6 +106,18 @@
           </a>
           <button
             type="button"
+            class="cmd-trigger"
+            data-open-cmd
+            aria-label="Quick search and jump (Ctrl+K)"
+            title="Quick Jump (Ctrl+K)"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
             class="settings-trigger"
             data-open-settings
             aria-label="Open owner profile and settings"
@@ -141,7 +163,7 @@
                 <div class="hero-opening-actions">
                   <a class="btn-primary" href="blueprint.html">Architecture Blueprint</a>
                   <a class="btn-ghost-light" href="#architecture-3d">Explore 3D Diagram</a>
-                  <a class="btn-ghost-light" href="#gallery">View Lookbook</a>
+                  <a class="hero-quiet-link" href="#gallery">Lookbook ↓</a>
                 </div>
               </div>
               <div class="hero-scroll-cue" aria-hidden="true">
@@ -521,7 +543,29 @@
     </aside>
 
     <div id="share-toast" class="toast" role="status" aria-live="polite"></div>
+    <button id="scroll-top-btn" type="button" class="scroll-top-btn" aria-label="Back to top" title="Back to top">
+      <svg viewBox="0 0 46 46" fill="none" aria-hidden="true">
+        <circle class="ring-bg" cx="23" cy="23" r="20" stroke-width="2"></circle>
+        <circle class="ring-fg" cx="23" cy="23" r="20" stroke-width="2"></circle>
+      </svg>
+      <span aria-hidden="true">↑</span>
+    </button>
+    <dialog id="cmd-palette" class="cmd-dialog" aria-label="Quick jump search">
+      <div class="cmd-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input id="cmd-input" class="cmd-input" type="search" placeholder="Jump to blueprint sheets, rooms, materials..." autocomplete="off" />
+        <span class="cmd-esc">ESC</span>
+      </div>
+      <ul id="cmd-list" class="cmd-list"></ul>
+      <div class="cmd-foot">
+        <span>↑↓ Navigate · Enter Open</span>
+        <span>MDH-01 Command</span>
+      </div>
+    </dialog>
     <dialog id="gallery-lightbox" class="lightbox" aria-label="Full resolution photo viewer"></dialog>
-    <script type="module" src="js/main.js?v=6"></script>
+    <script type="module" src="js/main.js?v=7"></script>
   </body>
 </html>

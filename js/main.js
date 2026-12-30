@@ -5,6 +5,7 @@ import { initWishlist } from "./wishlist.js";
 import { init3DCards } from "./ui-3d.js";
 import { initArchDiagram } from "./arch-diagram.js";
 import { initScrollChoreography } from "./scroll-choreography.js";
+import { initFlagshipUX } from "./flagship-ux.js";
 import { areaNumber, areaUnitLabel, getPrefs, initPreferencesDrawer } from "./preferences.js";
 
 const SOCIAL_ICONS = {
@@ -425,6 +426,7 @@ initGallery();
 initArchDiagram();
 init3DCards();
 initScrollChoreography();
+initFlagshipUX();
 initMobileMenu();
 initReveals();
 

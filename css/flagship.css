@@ -1,0 +1,567 @@
+/* ==========================================================================
+   My Dream House — Commercial Flagship Polish Layer
+   Pure CSS3 · Archival Grain · Intro Curtain · Monograph Lightbox · ⌘K Palette
+   ========================================================================== */
+
+/* 1. Ultra-subtle archival print grain (zero external fetch) */
+.site-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* 2. Cinematic Editorial Intro Curtain (once per session, instant skip on reduced motion) */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  background: var(--obsidian);
+  color: var(--ink-on-dark);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
+}
+
+.intro-curtain.is-done {
+  transform: translateY(-102%);
+  pointer-events: none;
+}
+
+.intro-curtain.is-gone {
+  display: none;
+}
+
+.intro-curtain-inner {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.intro-code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  color: var(--brass);
+  opacity: 0.9;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: #fffaf3;
+}
+
+.intro-line {
+  width: min(240px, 60vw);
+  height: 1px;
+  background: rgba(246, 241, 232, 0.16);
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+
+.intro-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--accent), var(--brass), #f4d6a8);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: intro-draw 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes intro-draw {
+  to { transform: scaleX(1); }
+}
+
+html[data-motion="reduced"] .intro-curtain {
+  display: none;
+}
+
+/* 3. Refined Hero Action Row & Interactive Frame Readout */
+.hero-quiet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding-inline: 0.4rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: rgba(255, 250, 243, 0.88);
+  border-bottom: 1px solid rgba(255, 250, 243, 0.38);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.hero-quiet-link:hover {
+  color: var(--brass);
+  border-color: var(--brass);
+}
+
+.hero-stop-readout {
+  cursor: pointer;
+  pointer-events: auto;
+  border: 1px solid rgba(255, 250, 243, 0.24);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.hero-stop-readout:hover {
+  border-color: var(--brass);
+  background: rgba(21, 19, 16, 0.78);
+  transform: translateY(-1px);
+}
+
+.hero-stop-readout .stop-sep {
+  opacity: 0.35;
+}
+
+.hero-stop-readout .stop-elev {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.64rem;
+  color: rgba(255, 250, 243, 0.65);
+}
+
+@media (max-width: 600px) {
+  .hero-stop-readout .stop-sep,
+  .hero-stop-readout .stop-elev {
+    display: none;
+  }
+}
+
+/* 4. Header Search / Command Trigger */
+.cmd-trigger {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark);
+  background: rgba(21, 19, 16, 0.35);
+  color: var(--ink-on-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.cmd-trigger:hover {
+  border-color: var(--brass);
+  background: rgba(201, 153, 104, 0.16);
+  color: var(--brass);
+}
+
+/* 5. Seamless Edge-Fade Mask on Marquee Ribbon */
+.marquee-band {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+/* 6. Direct-Drag Daylight Comparator Affordance */
+.daylight-stage {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.daylight-stage.is-scrubbing {
+  touch-action: none;
+}
+
+.daylight-stage.is-scrubbing .daylight-divider span {
+  transform: translate(-50%, -50%) scale(1.14);
+  background: var(--brass);
+  color: #151310;
+}
+
+.daylight-divider span {
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+/* 7. Architectural Monograph Lightbox with Thumbnail Filmstrip */
+.lightbox {
+  width: min(1160px, calc(100vw - 1.5rem));
+  border: 1px solid rgba(246, 241, 232, 0.16);
+  border-radius: 16px;
+}
+
+.lightbox-inner {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  max-height: 92svh;
+}
+
+.lightbox-stage {
+  position: relative;
+  background: #0d0b09;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 260px;
+}
+
+.lightbox-stage img {
+  width: 100%;
+  max-height: 66svh;
+  object-fit: contain;
+  animation: lb-fade 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lb-fade {
+  from { opacity: 0.3; transform: scale(0.988); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1.2rem;
+  border-top: 1px solid rgba(246, 241, 232, 0.1);
+}
+
+.lightbox-meta {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.lightbox-meta small {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.lightbox-meta strong {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #fffaf3;
+}
+
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lightbox-bp-link {
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(95, 196, 245, 0.55);
+  background: rgba(10, 34, 64, 0.85);
+  color: #d6f0ff;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.lightbox-bp-link:hover {
+  background: #5fc4f5;
+  color: #071930;
+}
+
+.lightbox-filmstrip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.65rem 1.2rem 0.9rem;
+  border-top: 1px solid rgba(246, 241, 232, 0.08);
+  background: #100e0c;
+  scrollbar-width: thin;
+}
+
+.lb-thumb {
+  flex: 0 0 88px;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid rgba(246, 241, 232, 0.16);
+  opacity: 0.5;
+  transition: opacity 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.lb-thumb:hover {
+  opacity: 0.88;
+}
+
+.lb-thumb.is-active {
+  opacity: 1;
+  border-color: var(--brass);
+  transform: translateY(-2px);
+}
+
+.lb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 8. Fine-Pointer Contextual Architectural Cursor */
+.smart-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 240;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 153, 104, 0.85);
+  background: rgba(201, 153, 104, 0.25);
+  color: #fffaf3;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition:
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+  backdrop-filter: blur(8px);
+}
+
+.smart-cursor.is-visible {
+  opacity: 1;
+}
+
+.smart-cursor.has-label {
+  width: 72px;
+  height: 72px;
+  background: rgba(15, 13, 11, 0.84);
+  border-color: var(--brass);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .smart-cursor {
+    display: flex;
+  }
+}
+
+html[data-motion="reduced"] .smart-cursor {
+  display: none !important;
+}
+
+/* 9. Floating Back-to-Top Progress Ring */
+.scroll-top-btn {
+  position: fixed;
+  right: clamp(1rem, 2.4vw, 1.75rem);
+  bottom: clamp(1rem, 2.4vw, 1.75rem);
+  z-index: 55;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(21, 19, 16, 0.88);
+  color: #fffaf3;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(246, 241, 232, 0.18);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.scroll-top-btn.is-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.scroll-top-btn svg {
+  position: absolute;
+  inset: -1px;
+  width: 46px;
+  height: 46px;
+  transform: rotate(-90deg);
+}
+
+.scroll-top-btn .ring-bg {
+  stroke: rgba(246, 241, 232, 0.12);
+}
+
+.scroll-top-btn .ring-fg {
+  stroke: var(--brass);
+  stroke-dasharray: 125.66;
+  stroke-dashoffset: 125.66;
+  transition: stroke-dashoffset 80ms linear;
+}
+
+/* 10. Command Palette / Quick Jump (⌘K) */
+.cmd-dialog {
+  width: min(600px, calc(100vw - 1.5rem));
+  padding: 0;
+  border: 1px solid rgba(201, 153, 104, 0.42);
+  border-radius: 16px;
+  background: rgba(18, 16, 13, 0.96);
+  color: #f6f1e8;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65);
+  margin: 12vh auto auto;
+  overflow: hidden;
+}
+
+.cmd-dialog::backdrop {
+  background: rgba(8, 7, 5, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.cmd-dialog.is-blueprint {
+  border-color: rgba(201, 153, 104, 0.45);
+  background: rgba(21, 19, 16, 0.86);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  color: #f6f1e8;
+  border-radius: 14px;
+}
+
+.cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid rgba(246, 241, 232, 0.12);
+}
+
+.cmd-dialog.is-blueprint .cmd-head {
+  border-bottom-color: rgba(246, 241, 232, 0.14);
+}
+
+.cmd-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: inherit;
+  font-size: 0.98rem;
+}
+
+.cmd-input::placeholder {
+  color: rgba(246, 241, 232, 0.45);
+}
+
+.cmd-esc {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.66rem;
+  padding: 0.22rem 0.48rem;
+  border-radius: 4px;
+  border: 1px solid rgba(246, 241, 232, 0.2);
+  color: rgba(246, 241, 232, 0.65);
+}
+
+.cmd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+  max-height: min(56svh, 420px);
+  overflow-y: auto;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.cmd-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 0.88rem;
+  transition: background-color 120ms ease;
+}
+
+.cmd-dialog.is-blueprint .cmd-item {
+  border-radius: 9px;
+}
+
+.cmd-item:hover,
+.cmd-item.is-active {
+  background: rgba(201, 153, 104, 0.16);
+}
+
+.cmd-dialog.is-blueprint .cmd-item:hover,
+.cmd-dialog.is-blueprint .cmd-item.is-active {
+  background: rgba(201, 153, 104, 0.18);
+}
+
+.cmd-item-copy {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.cmd-item-copy strong {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-item-copy small {
+  font-size: 0.72rem;
+  opacity: 0.66;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-item-tag {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 153, 104, 0.45);
+  color: #e8b268;
+  white-space: nowrap;
+}
+
+.cmd-dialog.is-blueprint .cmd-item-tag {
+  border-color: rgba(201, 153, 104, 0.48);
+  color: #c99968;
+}
+
+.cmd-empty {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.86rem;
+  opacity: 0.65;
+}
+
+.cmd-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 1.1rem;
+  border-top: 1px solid rgba(246, 241, 232, 0.1);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.65rem;
+  opacity: 0.62;
+}

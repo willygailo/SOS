@@ -19,17 +19,27 @@ import { renderBlueprintSvg } from "./blueprint-svgs.js";
 const STORAGE_KEY = "mdh-blueprint-state-v2";
 const PREFS_KEY = "mdh-preferences-v1";
 
-function loadInitialUnit() {
+function loadInitialPrefs() {
   try {
     const raw = localStorage.getItem(PREFS_KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      if (p.unit === "sqft" || p.unit === "sqm") return p.unit;
+      return {
+        unit: p.unit === "sqft" ? "sqft" : "sqm",
+        theme: ["signature", "daylight", "blueprint"].includes(p.theme) ? p.theme : "signature",
+      };
     }
   } catch {
     // Ignore storage read errors
   }
-  return "sqm";
+  return { unit: "sqm", theme: "signature" };
+}
+
+const initialPrefs = loadInitialPrefs();
+document.documentElement.dataset.theme = initialPrefs.theme;
+
+function loadInitialUnit() {
+  return initialPrefs.unit;
 }
 
 function loadState() {
@@ -935,3 +945,308 @@ document.querySelectorAll("[data-light-scene]").forEach((btn) => {
 initZoomAndPan();
 renderAll();
 initScrollSpy();
+
+/* =====================================================================
+ * Flagship Blueprint Upgrades: Render Overlay, Area Chart, ⌘K & Top Ring
+ * ===================================================================== */
+const SHEET_RENDERS = {
+  l01: "assets/images/scenes/02-entry.webp",
+  l02: "assets/images/scenes/03-living.webp",
+  l03: "assets/images/scenes/05-bedroom.webp",
+  l04: "assets/images/scenes/01-exterior.webp",
+  section: "assets/images/scenes/03-living.webp",
+  elevation: "assets/images/scenes/01-exterior.webp",
+};
+
+const AREA_ALLOCATION = [
+  { name: "Great Room & Hearth", sqm: 44.6, color: "#c99968" },
+  { name: "Primary Suite & Balcony", sqm: 32.2, color: "#88c5da" },
+  { name: "Kitchen & Marble Island", sqm: 28.8, color: "#8ad1a4" },
+  { name: "Deep-Work Studio", sqm: 21.3, color: "#a89882" },
+  { name: "Entry & Stone Stair", sqm: 16.2, color: "#e8dfd1" },
+  { name: "Primary Ensuite Bath", sqm: 10.6, color: "#cf8f70" },
+  { name: "Walls & Circulation", sqm: 18.3, color: "#5e564c" },
+];
+
+let renderOverlayOn = false;
+
+function syncRenderUnderlay() {
+  const vp = document.getElementById("bp-viewport");
+  const img = document.getElementById("bp-render-underlay");
+  const btn = document.getElementById("bp-render-toggle");
+  const wrap = document.getElementById("bp-render-opacity-wrap");
+  const op = Number(document.getElementById("bp-render-opacity")?.value ?? 42) / 100;
+
+  if (img) img.src = SHEET_RENDERS[activeSheetId] || SHEET_RENDERS.l02;
+  if (vp) {
+    vp.classList.toggle("has-render-underlay", renderOverlayOn);
+    vp.style.setProperty("--render-op", op.toFixed(2));
+  }
+  if (btn) {
+    btn.classList.toggle("is-active", renderOverlayOn);
+    btn.setAttribute("aria-pressed", String(renderOverlayOn));
+    btn.textContent = renderOverlayOn ? "Hide Render Overlay" : "Compare w/ Render";
+  }
+  if (wrap) wrap.hidden = !renderOverlayOn;
+}
+
+function renderAreaAllocationChart() {
+  const host = document.getElementById("bp-area-chart");
+  if (!host) return;
+  const total = AREA_ALLOCATION.reduce((a, b) => a + b.sqm, 0);
+  const maxSqm = Math.max(...AREA_ALLOCATION.map((a) => a.sqm));
+
+  let cursor = 0;
+  const stops = AREA_ALLOCATION.map((item) => {
+    const start = (cursor / total) * 100;
+    cursor += item.sqm;
+    const end = (cursor / total) * 100;
+    return `${item.color} ${start.toFixed(2)}% ${end.toFixed(2)}%`;
+  }).join(", ");
+
+  host.innerHTML = `
+    <div class="bp-donut-wrap" style="background:conic-gradient(${stops});">
+      <div class="bp-donut-hole">
+        <strong>${escapeHtml(formatAreaSingle(BASE_AREA_SQM))}</strong>
+        <span>INTERIOR TOTAL</span>
+      </div>
+    </div>
+    <div class="bp-alloc-list">
+      <div class="bp-alloc-head">
+        <h3>Spatial Area Allocation</h3>
+        <span>7 zones · 100% mapped</span>
+      </div>
+      ${AREA_ALLOCATION.map((a) => {
+        const pct = Math.round((a.sqm / total) * 100);
+        const barW = Math.round((a.sqm / maxSqm) * 100);
+        return `
+        <div class="bp-alloc-row">
+          <div class="bp-alloc-name">
+            <span class="bp-alloc-dot" style="background:${a.color};"></span>
+            <span>${escapeHtml(a.name)}</span>
+          </div>
+          <div class="bp-alloc-track"><i style="width:${barW}%;background:${a.color};"></i></div>
+          <div class="bp-alloc-val">${escapeHtml(formatAreaSingle(Math.round(a.sqm)))} · ${pct}%</div>
+        </div>`;
+      }).join("")}
+    </div>`;
+}
+
+function initBlueprintCommandPalette() {
+  const dialog = document.getElementById("bp-cmd-palette");
+  const input = document.getElementById("bp-cmd-input");
+  const listEl = document.getElementById("bp-cmd-list");
+  if (!dialog || !input || !listEl) return;
+
+  const index = [
+    ...BLUEPRINT_SHEETS.map((s) => ({
+      label: `${s.code} · ${s.shortLabel}`,
+      sub: s.title,
+      tag: "Drawing",
+      run: () => {
+        document.querySelector(`[data-sheet-id="${s.id}"]`)?.click();
+        document.getElementById("sheet-a101")?.scrollIntoView({ behavior: "smooth" });
+      },
+    })),
+    ...Object.entries(BLUEPRINT_HOTSPOTS).map(([id, h]) => ({
+      label: h.title,
+      sub: `${h.code} · ${h.sizeM}`,
+      tag: "Zone",
+      run: () => {
+        const hotspotSheet = {
+          footing_grid: "l01",
+          cistern: "l01",
+          french_drain: "l01",
+          entry: "l02",
+          living: "l02",
+          kitchen: "l02",
+          deck_pool: "l02",
+          primary_suite: "l03",
+          ensuite_bath: "l03",
+          studio: "l03",
+          atrium: "l03",
+          cantilever: "l03",
+          solar_roof: "l04",
+          skylight: "l04",
+        };
+        activeSheetId = hotspotSheet[id] || activeSheetId;
+        activeHotspotId = id;
+        renderSubsheetTabs();
+        renderBlueprintCanvas();
+        renderInspector();
+        renderTitleBlock();
+        syncRenderUnderlay();
+        document.getElementById("sheet-a101")?.scrollIntoView({ behavior: "smooth" });
+      },
+    })),
+    ...BUILD_PHASES.map((p) => ({
+      label: `Phase ${p.num} · ${p.title}`,
+      sub: p.duration,
+      tag: "Build",
+      run: () => document.getElementById("sheet-a102")?.scrollIntoView({ behavior: "smooth" }),
+    })),
+    ...HOUSEHOLD_ITEMS.map((i) => ({
+      label: i.name,
+      sub: `${i.room} · ${i.dims}`,
+      tag: "Item",
+      run: () => {
+        furnRoomFilter = i.room;
+        furnSearch = i.name;
+        const inp = document.getElementById("bp-furn-search");
+        if (inp) inp.value = i.name;
+        renderFurnFilters();
+        renderFurniture();
+        document.getElementById("sheet-a103")?.scrollIntoView({ behavior: "smooth" });
+      },
+    })),
+    ...CONSTRUCTION_TOOLS.map((t) => ({
+      label: t.name,
+      sub: `${t.stage} · ${t.phase}`,
+      tag: "Tool",
+      run: () => {
+        toolStageFilter = t.stage;
+        toolSearch = t.name;
+        const inp = document.getElementById("bp-tools-search");
+        if (inp) inp.value = t.name;
+        renderToolFilters();
+        renderTools();
+        document.getElementById("sheet-a104")?.scrollIntoView({ behavior: "smooth" });
+      },
+    })),
+    ...MATERIALS_BOM.map((m) => ({
+      label: m.name,
+      sub: `${scaleQty(m, state.areaSqm)} ${m.unit} · ${m.grades[state.grade]}`,
+      tag: "Material",
+      run: () => {
+        matCatFilter = m.cat;
+        matSearch = m.name;
+        const inp = document.getElementById("bp-mat-search");
+        if (inp) inp.value = m.name;
+        renderMaterialFilters();
+        renderMaterialsTable();
+        document.getElementById("sheet-a105")?.scrollIntoView({ behavior: "smooth" });
+      },
+    })),
+  ];
+
+  let activeIdx = 0;
+  let filtered = index;
+
+  const paint = () => {
+    const q = input.value.trim().toLowerCase();
+    filtered = q ? index.filter((x) => `${x.label} ${x.sub} ${x.tag}`.toLowerCase().includes(q)).slice(0, 40) : index.slice(0, 20);
+    activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
+    if (!filtered.length) {
+      listEl.innerHTML = `<li class="cmd-empty">No matching sheet, room, tool, or material.</li>`;
+      return;
+    }
+    listEl.innerHTML = filtered
+      .map(
+        (it, i) => `
+      <li>
+        <button type="button" class="cmd-item${i === activeIdx ? " is-active" : ""}" data-bp-cmd="${i}">
+          <span class="cmd-item-copy">
+            <strong>${escapeHtml(it.label)}</strong>
+            <small>${escapeHtml(it.sub)}</small>
+          </span>
+          <span class="cmd-item-tag">${escapeHtml(it.tag)}</span>
+        </button>
+      </li>`
+      )
+      .join("");
+    listEl.querySelectorAll("[data-bp-cmd]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = filtered[Number(btn.dataset.bpCmd)];
+        dialog.close();
+        picked?.run();
+      });
+    });
+  };
+
+  const open = () => {
+    input.value = "";
+    activeIdx = 0;
+    paint();
+    if (!dialog.open) dialog.showModal();
+    setTimeout(() => input.focus(), 20);
+  };
+
+  document.querySelectorAll("[data-open-bp-cmd]").forEach((btn) => btn.addEventListener("click", open));
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  input.addEventListener("input", () => {
+    activeIdx = 0;
+    paint();
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % Math.max(1, filtered.length);
+      paint();
+      listEl.querySelector(".is-active")?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length);
+      paint();
+      listEl.querySelector(".is-active")?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && filtered[activeIdx]) {
+      e.preventDefault();
+      const picked = filtered[activeIdx];
+      dialog.close();
+      picked.run();
+    }
+  });
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (dialog.open) dialog.close();
+      else open();
+    }
+  });
+}
+
+function initBpScrollTop() {
+  const btn = document.getElementById("bp-scroll-top");
+  const fg = btn?.querySelector(".ring-fg");
+  if (!btn || !fg) return;
+  const circ = 125.66;
+  const update = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, window.scrollY / max));
+    btn.classList.toggle("is-show", window.scrollY > 560);
+    fg.style.strokeDashoffset = (circ * (1 - p)).toFixed(2);
+  };
+  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  update();
+}
+
+// Re-sync render underlay & chart on sheet switch / unit switch
+document.getElementById("bp-render-toggle")?.addEventListener("click", () => {
+  renderOverlayOn = !renderOverlayOn;
+  syncRenderUnderlay();
+});
+document.getElementById("bp-render-opacity")?.addEventListener("input", syncRenderUnderlay);
+document.getElementById("bp-subsheet-tabs")?.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-sheet-id]")) return;
+  const stage = document.getElementById("bp-canvas-stage");
+  if (stage) {
+    stage.classList.remove("is-entering");
+    void stage.offsetWidth;
+    stage.classList.add("is-entering");
+  }
+  syncRenderUnderlay();
+});
+document.querySelectorAll("[data-unit-toggle]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    renderAreaAllocationChart();
+    syncRenderUnderlay();
+  });
+});
+
+syncRenderUnderlay();
+renderAreaAllocationChart();
+initBlueprintCommandPalette();
+initBpScrollTop();

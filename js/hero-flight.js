@@ -62,9 +62,16 @@ export function initHeroFlight() {
     const b = bands[idx];
     const num = String(idx + 1).padStart(2, "0");
     const tot = String(bands.length).padStart(2, "0");
-    stopReadout.innerHTML = `<strong>${num} / ${tot}</strong><span>${b.label}</span>`;
+    const elDatum = idx === 0 ? "EL +0.00m" : idx === bands.length - 1 ? "BLUE HOUR" : "INTERIOR";
+    stopReadout.innerHTML = `<strong>${num} / ${tot}</strong><span>${b.label}</span><span class="stop-sep" aria-hidden="true">|</span><span class="stop-elev">${elDatum}</span>`;
   };
   updateStopReadout(0);
+  stopReadout?.addEventListener("click", () => {
+    const next = (activeIdx + 1) % bands.length;
+    const b = bands[next];
+    const mid = (b.start + b.end) * 0.5;
+    window.scrollTo({ top: boundsTop + mid * boundsSpan, behavior: reduce ? "auto" : "smooth" });
+  });
 
   let activeIdx = 0;
   let targetP = 0;
